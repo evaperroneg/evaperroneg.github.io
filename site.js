@@ -250,6 +250,10 @@
       h += '<section class="block"><h2>Findings</h2><ul class="findings">' + p.findings.map(function (f) {
         return "<li><strong>" + esc(f.head) + "</strong> " + esc(f.text) + "</li>";
       }).join("") + "</ul></section>";
+      if (p.credit) {
+        h += '<section class="block" aria-labelledby="credit-h"><h2 id="credit-h">' + esc(p.credit.title) + "</h2>" +
+          p.credit.text.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + table(p.credit.table) + "</section>";
+      }
       h += '<section class="block"><h2>Method and key assumptions</h2><ul class="plain">' + p.methods.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
       (p.tables || []).forEach(function (t) { h += table(t); });
       h += '<section class="block"><h2>Risks and limitations</h2><ul class="plain">' + p.risks.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";

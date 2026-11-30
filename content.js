@@ -74,6 +74,23 @@ window.SITE = {
         { head: "Accretion arrives late and does not repair value.", text: "Earnings per share fall 31.4% in 2026 and 10.9% in 2027 before turning accretive in 2028. Later accretion does not offset the negative NPV." },
         { head: "Debt service is manageable but tighter than the industry.", text: "EBITDA covers interest 5.6 times in 2026, against a 10.4 times industry average used as a benchmark." }
       ],
+      credit: {
+        title: "Credit view",
+        text: [
+          "The deal adds $292.5 million of new senior debt at 7.6%. In 2026, pro forma debt is 2.6 times EBITDA, above the 2.2 times average for household products companies, and EBITDA covers interest 5.6 times, against 10.4 times for the industry.",
+          "Scheduled repayments bring leverage below the industry average from 2027 and coverage above it by 2030, when the model repays all debt. For a lender, the pressure point is 2026–2027, when coverage is 5.6 to 7.1 times."
+        ],
+        table: {
+          caption: "Pro forma leverage and coverage, e.l.f. Beauty + Waldencast",
+          unit: "times; 2026–2030 are forecasts",
+          head: ["Metric", "2026P", "2027P", "2028P", "2029P", "2030P", "Industry"],
+          rows: [
+            ["Total debt / EBITDA", "2.6x", "2.0x", "1.6x", "1.4x", "0.0x", "2.2x"],
+            ["EBITDA / interest expense", "5.6x", "7.1x", "9.0x", "10.2x", "11.6x", "10.4x"]
+          ],
+          source: "Source: Excel model, N BS row 37 and N IS rows 25 and 48 (coverage also on Summary rows 57–61). Industry: Damodaran, Debt Fundamentals by Sector (US), Household Products, January 2026."
+        }
+      },
       risks: [
         "Waldencast’s recovery is an assumption: cash SG&A falls from 73% to 67% of sales, a result the company has not yet shown.",
         "Synergies and integration costs are estimates that need operational validation.",
