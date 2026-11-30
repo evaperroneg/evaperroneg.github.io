@@ -1,0 +1,244 @@
+/*
+  SITE CONTENT: the one file to edit.
+
+  - To change text, edit it here. Every page reads from this file.
+  - To add a project: copy one object inside `projects`, give it a new `slug`,
+    then copy any project .html file at the site root and change its
+    data-project attribute to the new slug (see README.md).
+  - Figures: type them exactly as they appear in the source file, and keep
+    the `source` note under each table or chart.
+  - `preview: true` shows placeholders for missing items (private preview).
+    Set it to `false` before publishing: unfinished items are then hidden.
+*/
+window.SITE = {
+  preview: false,
+
+  person: {
+    name: "Eva Perrone",
+    title: "Investment Research & Financial Analysis",
+    email: "evaperroneg@icloud.com",
+    linkedin: "https://www.linkedin.com/in/eva-angelina-perrone-guzman-611ba4255/",
+    cv: { en: "Eva_Perrone_CV.pdf", es: "" , ready: false }
+  },
+
+  intro: [
+    "I study companies the way a lender and an investor would: what the business earns, what it owes, and what its debt and equity are worth.",
+    "I am finishing a BBA in Finance and Marketing at Hult International Business School (December 2026). In summer 2026 I interned in Treasury at the Central Bank of the Dominican Republic, where I analyzed Johnson & Johnson’s credit and its bond spreads over U.S. Treasuries."
+  ],
+
+  about: {
+    paragraphs: [
+      "I am completing a Bachelor of Business Administration at Hult International Business School in Boston, with majors in Finance and Marketing, in December 2026. My coursework covers financial markets and institutions, asset valuation, corporate finance, financial reporting and mergers and acquisitions, together with statistics, regression and data analysis in Python and SQL.",
+      "From June to August 2026 I was a Treasury intern at the Central Bank of the Dominican Republic, rotating through International Reserves, Risk, and Monetary & FX Operations. I developed and presented a counterparty credit analysis of Johnson & Johnson, benchmarked against Merck and Pfizer, and analyzed its bond spreads over U.S. Treasuries on the Bloomberg Terminal.",
+      "That work shaped my interests: research that connects a company’s fundamentals with how markets price its debt and equity. I am focused on fixed income, credit research and equity research."
+    ],
+    facts: [
+      ["Education", "BBA, Majors in Finance and Marketing, Hult International Business School, December 2026"],
+      ["Experience", "Treasury Intern, Banco Central de la República Dominicana, June–August 2026"],
+      ["Tools", "Excel, Bloomberg Terminal, Python, SQL, PowerPoint"],
+      ["Certification", "Bloomberg Market Concepts (BMC)"],
+      ["Languages", "English (fluent), Spanish (native), Italian and French (intermediate)"]
+    ]
+  },
+
+  projects: [
+    /* ------------------------------------------------------------------ */
+    {
+      slug: "elf-waldencast",
+      company: "e.l.f. Beauty / Waldencast",
+      title: "e.l.f. Beauty / Waldencast Acquisition",
+      logo: "",               // e.g. "elf-waldencast.svg" once supplied
+      status: "Completed",
+      kind: "Academic M&A analysis · hypothetical transaction",
+      question: "Should e.l.f. Beauty acquire Waldencast at $1.485 per economic share?",
+      summary: "A buy-side acquisition case: three-statement models for both companies and the combined group, financing, synergies and an incremental-cash-flow valuation of the deal.",
+      meta: [
+        ["Analysis date", "April 2026 (updated November 2026)"],
+        ["Basis", "Hypothetical FY2025 reference case"],
+        ["Course", "Mergers & Acquisitions, Hult International Business School"],
+        ["My role", "Individual project: model, analysis and report"],
+        ["Units", "US$ millions unless stated"]
+      ],
+      conclusion: "Do not proceed at $1.485 per economic share. At the 11.8% hurdle rate the acquisition has a net present value of ($40.3) million and an internal rate of return of 9.1%. With operating and financing assumptions unchanged, the price at which the deal breaks even is about $1.176 per share.",
+      implication: "Waldencast’s brands, Milk Makeup and Obagi Medical, fit e.l.f.’s distribution, but the purchase price, debt refinancing and integration costs absorb the value they add. A board should reopen talks only with a lower price, a confirmed lender payoff and a funded operating plan.",
+      context: "This is a hypothetical reference case built on FY2025 filings. It excludes e.l.f.’s later acquisition of rhode and keeps Obagi, which Waldencast sold in July 2026, so it is not an executable transaction today.",
+      methods: [
+        "Three-statement forecasts for e.l.f., Waldencast and the combined company, 2026–2030.",
+        "Deal value measured as combined unlevered free cash flow minus e.l.f.’s standalone free cash flow, discounted at 11.8% with 2.0% terminal growth.",
+        "Financing: $292.5 million of new senior debt at 7.6% (4.0% five-year Treasury assumption plus a 60 bp swap adjustment and a 300 bp spread) and $75.0 million of e.l.f. cash.",
+        "Synergies are analyst estimates: revenue synergies rising from $10 million in 2026 to $50 million a year from 2028, SG&A savings from $3 million to $9 million, and procurement savings from $2.5 million to $7.5 million.",
+        "Integration budget of $20.4 million (7.5% of target revenue) and advisory fees of 1.5% of equity consideration, both expensed."
+      ],
+      findings: [
+        { head: "The price is the problem, not the strategy.", text: "The incremental cash flows support about $1.176 per share, roughly 21% below the $1.485 offer." },
+        { head: "Accretion arrives late and does not repair value.", text: "Earnings per share fall 31.4% in 2026 and 10.9% in 2027 before turning accretive in 2028. Later accretion does not offset the negative NPV." },
+        { head: "Debt service is manageable but tighter than the industry.", text: "EBITDA covers interest 5.6 times in 2026, against a 10.4 times industry average used as a benchmark." }
+      ],
+      risks: [
+        "Waldencast’s recovery is an assumption: cash SG&A falls from 73% to 67% of sales, a result the company has not yet shown.",
+        "Synergies and integration costs are estimates that need operational validation.",
+        "The $30.3 million prepayment premium on Waldencast’s debt and the lender payoff are unconfirmed.",
+        "Interest rates and required returns are stated assumptions, not live market quotes; the 25% blended tax rate is an approximation.",
+        "The purchase price allocation is provisional: $150 million of acquired intangibles and $179.5 million of goodwill."
+      ],
+      tables: [
+        {
+          caption: "Sources and uses of funds at closing",
+          unit: "US$ millions",
+          head: ["", "US$ m"],
+          rows: [
+            ["Sources", ""],
+            ["New senior debt", "292.5"],
+            ["e.l.f. cash", "75.0"],
+            ["Waldencast unrestricted cash", "30.4"],
+            ["Total sources", "397.9"],
+            ["Uses", ""],
+            ["Equity consideration ($1.485 × 128.26 million shares)", "190.5"],
+            ["Refinancing of Waldencast debt, settlement costs and advisory fees", "207.4"],
+            ["Total uses", "397.9"]
+          ],
+          groupRows: [0, 5], totalRows: [4, 8],
+          source: "Source: author’s model, Summary tab. Analyst assumptions for a hypothetical transaction."
+        },
+        {
+          caption: "Acquisition valuation",
+          unit: "",
+          head: ["Measure", "Value"],
+          rows: [
+            ["Enterprise investment, net of target cash", "$367.5 m"],
+            ["Hurdle rate", "11.8%"],
+            ["Net present value", "($40.3 m)"],
+            ["Internal rate of return", "9.1%"],
+            ["Break-even offer price (model-derived)", "≈ $1.176"],
+            ["EBITDA / interest, 2026 (industry average 10.4x)", "5.6x"]
+          ],
+          source: "Source: author’s model, Summary and Valuation tabs. Forecasts and rates are analyst assumptions."
+        }
+      ],
+      chart: {
+        type: "bars",
+        title: "EPS accretion / (dilution) to e.l.f. shareholders",
+        unit: "%",
+        period: "Forecast, 2026–2030",
+        labels: ["2026", "2027", "2028", "2029", "2030"],
+        values: [-31.4, -10.9, 10.5, 13.0, 15.3],
+        format: "pct1",
+        source: "Source: author’s model, Summary tab. Forecast under analyst assumptions."
+      },
+      downloads: [
+        { label: "Report (PDF)", file: "ELF_Waldencast_MA_Report.pdf", ready: false },
+        { label: "Excel model", file: "ELF_Waldencast_MA_Model.xlsx", ready: true }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    {
+      slug: "gaming-corp",
+      company: "Midnight Gaming Corporation",
+      title: "Gaming Corp. Valuation Model",
+      logo: "",
+      status: "Completed",
+      kind: "Academic venture valuation · real company, public filings",
+      question: "Can Midnight Gaming Corporation raise venture funding on terms that meet investors’ required returns?",
+      summary: "A venture valuation of an early-stage gaming, events and digital-advertising company that filed to go public: forecasts, DCF, venture-capital method and funding feasibility.",
+      meta: [
+        ["Analysis date", "December 20, 2025"],
+        ["Basis", "2025 reference case; forecast 2025–2030; exit at end-2030"],
+        ["Course", "Venture Capital, Hult International Business School"],
+        ["My role", "Individual project: model, analysis and report"],
+        ["Units", "US$ unless stated"]
+      ],
+      conclusion: "Defer investment. The proposed financing is not feasible: for five funding rounds to earn their 20%–40% required returns, investors would need a combined 2,911% of the company at exit, far above 100%. Even if new investors received all of the exit equity, their pooled return would be −32.6% a year.",
+      implication: "No price should be agreed until management shows a plan that reaches positive cash flow sooner, evidence of profitable unit economics, and confirmed related-party balances.",
+      context: "Midnight Gaming is a Delaware holding company developing gaming, live events and digital advertising, and it filed a Form S-1 registration statement in 2025. Reported 2024 revenue was $10,705 and the net loss was $406,593. Proposed acquisitions, including Oshkosh Arena and TGS Esports, are excluded until funded.",
+      methods: [
+        "Three-statement forecast for 2025–2030 with downside, base and upside cases.",
+        "Free cash flow to the firm and to equity, both discounted at 18.3%: a 4.5% risk-free rate plus a 5.5% equity premium times a 0.6863 unlevered peer beta, plus a 10% private-company premium (tested from 6% to 14%).",
+        "Exit at 0.2008x EV/revenue at end-2030, because terminal-year cash flow is still negative and a perpetuity would not be meaningful.",
+        "Venture-capital method with round-by-round required returns of 20%–40%, cross-checked against seven listed peers.",
+        "Legacy debt of $393,500 and accrued interest of $174,944 assumed settled at the start; all later funding is equity."
+      ],
+      findings: [
+        { head: "Growth arrives, profit barely does.", text: "Revenue rises from $91,679 in 2025 to $1,017,124 in 2030, but operating profit turns positive only in the final year, at $13,037." },
+        { head: "Money in far exceeds value out.", text: "The plan needs $1,495,576 of new equity, while equity value at the end-2030 exit is $254,258, nearly six times less." },
+        { head: "The result holds in every case.", text: "DCF equity value is negative even in the upside case, at ($534,116), and the pooled investor return stays negative at −4.9%. In the base case, equity value turns positive only at an exit of about 2.8x revenue, more than twice the highest peer." }
+      ],
+      risks: [
+        "Revenue forecasts are aggressive and not yet supported by signed customer contracts.",
+        "A related-party note makes up most reported assets; the valuation assumes no recovery.",
+        "Peer prices and betas were not refreshed; the 10% private-company premium is a judgment.",
+        "The S-1 shows inconsistencies in the note principal that need confirmation.",
+        "A separate leveraged-buyout illustration starting in 2030 is not the return on the current venture investment."
+      ],
+      tables: [
+        {
+          caption: "Results by case",
+          unit: "US$",
+          head: ["Case", "DCF equity value", "New equity needed", "Exit equity, end-2030", "Pooled VC IRR"],
+          rows: [
+            ["Downside", "(1,223,556)", "2,108,971", "156,798", "−54.3%"],
+            ["Base", "(975,191)", "1,495,576", "254,258", "−32.6%"],
+            ["Upside", "(534,116)", "1,160,341", "893,974", "−4.9%"]
+          ],
+          highlightRow: 1,
+          source: "Source: author’s model; downside and upside obtained with the model’s case selector (Review tab). Forecasts under analyst assumptions."
+        },
+        {
+          caption: "Base-case DCF bridge",
+          unit: "US$",
+          head: ["", "US$"],
+          rows: [
+            ["Present value of forecast free cash flow", "(827,341)"],
+            ["Present value of exit value", "74,615"],
+            ["Less: debt and interest, net of opening cash", "(222,465)"],
+            ["DCF equity value", "(975,191)"]
+          ],
+          totalRows: [3],
+          source: "Source: author’s model, DCF Model tab. A negative value means the plan does not support a positive price at the required return; it is not an amount shareholders would pay."
+        }
+      ],
+      chart: {
+        type: "pairs",
+        title: "Revenue and operating profit (EBIT)",
+        unit: "US$ thousands",
+        period: "2023–2024 reported; 2025–2030 forecast (base case)",
+        labels: ["2023", "2024", "2025", "2026", "2027", "2028", "2029", "2030"],
+        forecastFrom: 2,
+        series: [
+          { name: "Revenue", values: [0, 10.7, 91.7, 162.4, 287.7, 509.7, 903.0, 1017.1] },
+          { name: "EBIT", values: [-267.9, -373.4, -315.3, -315.2, -292.1, -201.8, -32.2, 13.0] }
+        ],
+        format: "num1",
+        source: "Sources: Midnight Gaming Form S-1 (2023–2024); author’s model, Financial Statements Forecasts tab (2025–2030)."
+      },
+      downloads: [
+        { label: "Report (PDF)", file: "Midnight_Gaming_Venture_Report.pdf", ready: false },
+        { label: "Excel model", file: "Midnight_Gaming_Venture_Model.xlsx", ready: true }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    {
+      slug: "johnson-johnson",
+      company: "Johnson & Johnson",
+      title: "Johnson & Johnson: Equity and Credit",
+      logo: "",
+      status: "In progress",
+      kind: "Independent research · in progress",
+      question: "What is Johnson & Johnson’s equity worth, and what do its leverage, cash flow and bond spreads say about its credit?",
+      summary: "An equity valuation paired with a credit review, built from public filings and market data.",
+      meta: [
+        ["Status", "In progress"],
+        ["Expected completion", "January 2027"],
+        ["My role", "Individual project"]
+      ],
+      inProgressNote: "This project is in progress. It does not yet include a valuation, a recommendation or a target price.",
+      plan: [
+        "Equity valuation: discounted cash flow and comparison with peers.",
+        "Credit review: leverage, interest coverage, free cash flow and liquidity.",
+        "Market view: J&J bond spreads over U.S. Treasuries against peers."
+      ],
+      downloads: []
+    }
+  ]
+};
