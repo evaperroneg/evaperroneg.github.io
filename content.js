@@ -77,18 +77,19 @@ window.SITE = {
       credit: {
         title: "Credit view",
         text: [
-          "The deal adds $292.5 million of new senior debt at 7.6%. In 2026, pro forma debt is 2.6 times EBITDA, above the 2.2 times average for household products companies, and EBITDA covers interest 5.6 times, against 10.4 times for the industry.",
+          "The deal adds $292.5 million of new senior debt at 7.6%. In 2026, pro forma debt is 2.6 times EBITDA, above the 2.2 times average for household products companies, and EBITDA covers interest 5.6 times, against 10.4 times for the industry. Measured at book value, debt is 39.4% of capital, below the 51.1% industry average.",
           "Scheduled repayments bring leverage below the industry average from 2027 and coverage above it by 2030, when the model repays all debt. For a lender, the pressure point is 2026–2027, when coverage is 5.6 to 7.1 times."
         ],
         table: {
           caption: "Pro forma leverage and coverage, e.l.f. Beauty + Waldencast",
-          unit: "times; 2026–2030 are forecasts",
+          unit: "times and percent; 2026–2030 are forecasts",
           head: ["Metric", "2026P", "2027P", "2028P", "2029P", "2030P", "Industry"],
           rows: [
             ["Total debt / EBITDA", "2.6x", "2.0x", "1.6x", "1.4x", "0.0x", "2.2x"],
-            ["EBITDA / interest expense", "5.6x", "7.1x", "9.0x", "10.2x", "11.6x", "10.4x"]
+            ["EBITDA / interest expense", "5.6x", "7.1x", "9.0x", "10.2x", "11.6x", "10.4x"],
+            ["Total debt / total capital (book value)", "39.4%", "35.0%", "30.4%", "26.3%", "0.0%", "51.1%"]
           ],
-          source: "Source: Excel model, N BS row 37 and N IS rows 25 and 48 (coverage also on Summary rows 57–61). Industry: Damodaran, Debt Fundamentals by Sector (US), Household Products, January 2026."
+          source: "Source: Excel model, N BS rows 37 and 50 and N IS rows 25 and 48 (coverage and debt to capital also on Summary rows 57–61). Industry: Damodaran, Debt Fundamentals by Sector (US), Household Products, January 2026."
         }
       },
       risks: [
