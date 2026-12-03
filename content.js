@@ -82,7 +82,7 @@ window.SITE = {
             { name: "Education spending quartiles", values: [2.0, 5.0, 24.0, 7.0] }
           ],
           format: "num1",
-          source: "Source: author’s Excel workbook, section 4 of the GDP and education sheets."
+          source: "Source: project Excel workbook."
         },
         findings: [
           { head: "Richer countries win more, on average.", text: "Countries above the median GDP per capita have won 75.0 silver medals each on average, against 7.6 for the rest (Welch t-test, p < 0.001)." },
@@ -112,7 +112,7 @@ window.SITE = {
               ["Result", "Supported", "Weak"]
             ],
             highlightRow: 7,
-            source: "Source: author’s Excel workbook, Summary tab."
+            source: "Source: project Excel workbook."
           },
           {
             caption: "2024 version and revised version",
@@ -125,7 +125,7 @@ window.SITE = {
               ["Countries, education test", "98", "100"],
               ["Correlation r, education", "0.66", "0.18"]
             ],
-            source: "Source: 2024 course file and revised workbook, Summary tab."
+            source: "Source: 2024 course file and project Excel workbook."
           }
         ],
         risks: [
