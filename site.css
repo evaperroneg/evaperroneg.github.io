@@ -210,3 +210,5 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print { .site-header nav, .preview-bar, .pager, .chart-data { display: none; } }
+.see-also { margin: 1.5rem 0 0; max-width: var(--measure); color: var(--ink-2); }
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }

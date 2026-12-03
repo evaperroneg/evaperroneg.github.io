@@ -18,7 +18,7 @@ window.SITE = {
     title: "Investment Research & Financial Analysis",
     email: "evaperroneg@icloud.com",
     linkedin: "https://www.linkedin.com/in/eva-angelina-perrone-guzman-611ba4255/",
-    cv: { en: "Eva_Perrone_CV.pdf", es: "" , ready: false }
+    cv: { en: "Eva_Perrone_CV.pdf", es: "Eva_Perrone_CV_Espanol.pdf", ready: true }
   },
 
   intro: [
@@ -38,6 +38,108 @@ window.SITE = {
       ["Tools", "Excel, Bloomberg Terminal, Python, SQL, PowerPoint"],
       ["Certification", "Bloomberg Market Concepts (BMC)"],
       ["Languages", "English (fluent), Spanish (native), Italian and French (intermediate)"]
+    ]
+  },
+
+  analytics: {
+    kicker: "Statistics and data analysis",
+    title: "Business Analytics",
+    teaser: "statistics and data-analysis projects from my analytics coursework.",
+    intro: [
+      "Statistics and data-analysis projects from my analytics coursework at Hult, revised so that every result can be traced to the data.",
+      "They show the quantitative side of my finance work: testing a hypothesis, choosing methods that suit skewed data, and saying how much a result does and does not explain."
+    ],
+    projects: [
+      /* ------------------------------------------------------------------ */
+      {
+        slug: "olympic-medals",
+        company: "Olympic Games, 1896–2022",
+        title: "Olympic Silver Medals and National Income",
+        logo: "",
+        status: "Completed",
+        kind: "Academic statistics project · revised December 2026",
+        question: "Do countries with a higher GDP per capita win more Olympic silver medals?",
+        summary: "A hypothesis test in Excel on 119 countries: correlation, a two-sample t-test and a log-log regression, with a second test on education spending.",
+        meta: [
+          ["Analysis date", "2024; revised December 2026"],
+          ["Course", "BAN 1 (Business Analytics), Hult International Business School"],
+          ["My role", "Individual project: data preparation, tests and report"],
+          ["Tools", "Excel: Power Query and worksheet formulas"],
+          ["Data", "Olympic medal table, 1896–2022; GDP per capita (PPP); education spending, World Bank (2020)"]
+        ],
+        conclusion: "Supported, with a moderate effect. Countries with a higher GDP per capita have won more Olympic silver medals (Spearman ρ = 0.46, p < 0.001), but GDP per capita explains only 23% of the variation. Education spending shows a weak link (ρ = 0.28; R² = 0.10).",
+        implication: "National income helps explain Olympic success but leaves most of it unexplained; population, team size and sports funding are likely to matter more. The revision also shows why each country must enter the data once: the 2024 version summed GDP per capita across Games and inflated the correlation from 0.39 to 0.75.",
+        context: "Medal counts cover the Summer and Winter Games from 1896 to 2022. Each country enters once, with its total silver medals and a single GDP per capita (PPP) figure: 119 countries in the GDP test and 100 in the education test.",
+        chart: {
+          type: "pairs",
+          title: "Median silver medals by quartile",
+          unit: "silver medals",
+          period: "countries ranked into quarters by GDP per capita (119) and by education spending (100)",
+          labels: ["Lowest 25%", "Second 25%", "Third 25%", "Highest 25%"],
+          labelHead: "Quartile",
+          series: [
+            { name: "GDP per capita quartiles", values: [1.0, 3.5, 8.0, 66.0] },
+            { name: "Education spending quartiles", values: [2.0, 5.0, 24.0, 7.0] }
+          ],
+          format: "num1",
+          source: "Source: author’s Excel workbook, section 4 of the GDP and education sheets."
+        },
+        findings: [
+          { head: "Richer countries win more, on average.", text: "Countries above the median GDP per capita have won 75.0 silver medals each on average, against 7.6 for the rest (Welch t-test, p < 0.001)." },
+          { head: "The effect is moderate.", text: "In a log-log regression, a 10% higher GDP per capita goes with about 7.5% more silver medals, and the model explains 23% of the variation." },
+          { head: "Education spending adds little.", text: "Pearson r = 0.18 is not significant (p = 0.072). Rank and log tests are significant but explain about 10% of the variation, and the pattern across quartiles is not consistent." },
+          { head: "Correcting the data changed the answer.", text: "The 2024 pivot tables added GDP per capita once per Games, so Norway entered at 3,822,624 instead of 79,638. With one value per country, the correlation falls from 0.75 to 0.39." }
+        ],
+        methods: [
+          "One row per country: total silver medals across all Games and a single GDP per capita or education figure.",
+          "Pearson and Spearman correlations, a Welch two-sample t-test on a median split, and a regression of ln(silver medals + 1) on ln(GDP per capita); all tests two-tailed at the 5% level.",
+          "Rank and log methods because both variables are strongly right-skewed: countries average 41.0 silver medals, but the median is 5.",
+          "Every statistic is a worksheet formula laid out like Excel’s Analysis ToolPak output, so each result can be traced to the data."
+        ],
+        tables: [
+          {
+            caption: "Results by hypothesis",
+            unit: "",
+            head: ["Test", "H1: GDP per capita", "H2: Education spending"],
+            rows: [
+              ["Countries", "119", "100"],
+              ["Pearson r (p-value)", "0.39 (<0.001)", "0.18 (0.072)"],
+              ["Spearman ρ (p-value)", "0.46 (<0.001)", "0.28 (0.004)"],
+              ["Log-log slope (p-value)", "0.76 (<0.001)", "1.56 (0.001)"],
+              ["R² (log-log)", "0.23", "0.10"],
+              ["Mean silver medals, above / at or below median", "75.0 / 7.6", "75.4 / 23.6"],
+              ["Welch t-test p-value", "<0.001", "0.026"],
+              ["Result", "Supported", "Weak"]
+            ],
+            highlightRow: 7,
+            source: "Source: author’s Excel workbook, Summary tab."
+          },
+          {
+            caption: "2024 version and revised version",
+            unit: "",
+            head: ["Measure", "2024", "Revised"],
+            rows: [
+              ["Countries, GDP test", "116", "119"],
+              ["Largest GDP per capita value", "3,822,624", "112,045"],
+              ["Correlation r, GDP per capita", "0.75", "0.39"],
+              ["Countries, education test", "98", "100"],
+              ["Correlation r, education", "0.66", "0.18"]
+            ],
+            source: "Source: 2024 course file and revised workbook, Summary tab."
+          }
+        ],
+        risks: [
+          "35 Olympic teams have no GDP figure, including China, Great Britain, Russia and South Korea, whose names differ between the datasets; together they hold 27% of all silver medals.",
+          "The sample includes only countries that have won at least one medal, so it is not random.",
+          "Medal totals span more than a century, while GDP per capita is a single recent figure whose source year was not recorded in the course file.",
+          "Population, team size and sports funding are not in the data; the results are associations, not causes."
+        ],
+        downloadsTitle: "Report and workbook",
+        downloads: [
+          { label: "Report (PDF)", file: "Olympic_Medals_Hypothesis_Report.pdf", ready: true },
+          { label: "Excel workbook", file: "Olympic_Medals_Hypothesis_Testing.xlsx", ready: true }
+        ]
+      }
     ]
   },
 

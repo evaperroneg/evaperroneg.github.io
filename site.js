@@ -5,7 +5,7 @@
   var S = window.SITE;
   var PREVIEW = !!S.preview;
   var body = document.body;
-  var page = body.getAttribute("data-page") || "home"; // "home" or "project"
+  var page = body.getAttribute("data-page") || "home"; // "home", "analytics" or "project"
   var slug = body.getAttribute("data-project") || "";
 
   function esc(s) {
@@ -20,12 +20,16 @@
       : esc(v);
   }
   function el(id) { return document.getElementById(id); }
+  function analyticsList() { return (S.analytics && S.analytics.projects) || []; }
+  function inAnalytics(s) { return analyticsList().some(function (p) { return p.slug === s; }); }
 
   /* ---------- header and footer ---------- */
   function header() {
     var home = page === "home" ? "" : "index.html";
-    var links = [["Work", "#work"], ["About", "#about"], ["CV", "#cv"], ["Contact", "#contact"]]
-      .filter(function (l) { return l[0] !== "CV" || S.person.cv.ready || PREVIEW; });   // no CV link until the PDF exists
+    var hasAnalytics = S.analytics && S.analytics.projects && S.analytics.projects.length;
+    var links = [["Work", "#work"], ["Analytics", "business-analytics.html"], ["About", "#about"], ["CV", "#cv"], ["Contact", "#contact"]]
+      .filter(function (l) { return l[0] !== "CV" || S.person.cv.ready || PREVIEW; })    // no CV link until the PDF exists
+      .filter(function (l) { return l[0] !== "Analytics" || hasAnalytics; });
     return (
       '<a class="skip" href="#main">Skip to content</a>' +
       (PREVIEW ? '<div class="preview-bar" role="note">Private preview: placeholders are marked and are hidden in the public version.</div>' : "") +
@@ -33,7 +37,9 @@
       '<a class="wordmark" href="' + (home || "#top") + '">' + esc(S.person.name) + "</a>" +
       '<nav aria-label="Main"><ul class="nav">' +
       links.map(function (l) {
-        return '<li><a href="' + home + l[1] + '">' + l[0] + "</a></li>";
+        var href = l[1].charAt(0) === "#" ? home + l[1] : l[1];
+        var cur = l[0] === "Analytics" && (page === "analytics" || inAnalytics(slug)) ? ' aria-current="page"' : "";
+        return '<li><a href="' + href + '"' + cur + ">" + l[0] + "</a></li>";
       }).join("") +
       "</ul></nav></div></header>"
     );
@@ -159,7 +165,7 @@
     var rows = c.type === "pairs"
       ? c.labels.map(function (l, i) { return [l].concat(c.series.map(function (s) { return fmt(s.values[i], c.format); })); })
       : c.labels.map(function (l, i) { return [l, fmt(c.values[i], c.format)]; });
-    var head = c.type === "pairs" ? ["Year"].concat(c.series.map(function (s) { return s.name; })) : ["Year", c.unit];
+    var head = c.type === "pairs" ? [c.labelHead || "Year"].concat(c.series.map(function (s) { return s.name; })) : [c.labelHead || "Year", c.unit];
     var dataTable = '<details class="chart-data"><summary>Chart data</summary>' +
       table({ caption: c.title, unit: c.unit, head: head, rows: rows }) + "</details>";
 
@@ -172,7 +178,7 @@
   function downloads(p) {
     var items = (p.downloads || []).filter(function (d) { return PREVIEW || d.ready; });
     if (!items.length) return "";
-    return '<section class="block" aria-labelledby="dl-h"><h2 id="dl-h">Report and model</h2><ul class="downloads">' +
+    return '<section class="block" aria-labelledby="dl-h"><h2 id="dl-h">' + esc(p.downloadsTitle || "Report and model") + '</h2><ul class="downloads">' +
       items.map(function (d) {
         return d.ready
           ? '<li><a href="' + esc(d.file) + '" download>' + esc(d.label) + "</a></li>"
@@ -207,8 +213,10 @@
       "<h1>" + esc(P.name) + "</h1>" +
       S.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" +
 
-      '<section class="wrap section" id="work" aria-labelledby="work-h"><h2 id="work-h">Selected work</h2>' +
-      '<ul class="work-list">' + work + "</ul></section>" +
+      '<section class="wrap section" id="work" aria-labelledby="work-h"><h2 id="work-h">Some of my projects</h2>' +
+      '<ul class="work-list">' + work + "</ul>" +
+      (analyticsList().length ? '<p class="see-also">Also see <a href="business-analytics.html">Business Analytics</a>: ' + esc(S.analytics.teaser) + "</p>" : "") +
+      "</section>" +
 
       '<section class="wrap section two-col" id="about" aria-labelledby="about-h"><h2 id="about-h">About</h2><div class="prose">' +
       S.about.paragraphs.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
@@ -221,15 +229,35 @@
       '<div><dt>LinkedIn</dt><dd><a href="' + esc(P.linkedin) + '" rel="noopener">Eva Perrone on LinkedIn</a></dd></div></dl></div></section>';
   }
 
+  /* ---------- business analytics ---------- */
+  function workItem(p) {
+    return '<li class="work-item"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
+      '<h3><a href="' + p.slug + '.html">' + esc(p.title) + "</a></h3>" +
+      '<p class="question">' + esc(p.question) + "</p>" +
+      '<p class="summary">' + esc(p.summary) + "</p>" +
+      '<p class="kind">' + esc(p.kind) + "</p></li>";
+  }
+  function renderAnalytics() {
+    var A = S.analytics;
+    el("app").innerHTML =
+      '<section class="hero wrap" id="top"><p class="kicker">' + esc(A.kicker) + "</p><h1>" + esc(A.title) + "</h1>" +
+      A.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" +
+      '<section class="wrap section" aria-labelledby="ba-h"><h2 id="ba-h">Projects</h2><ul class="work-list">' +
+      A.projects.map(workItem).join("") + "</ul></section>";
+    document.title = A.title + " · " + S.person.name;
+  }
+
   /* ---------- project ---------- */
   function renderProject() {
+    var list = inAnalytics(slug) ? analyticsList() : S.projects;
+    var isBA = list !== S.projects;
     var idx = -1;
-    S.projects.forEach(function (p, i) { if (p.slug === slug) idx = i; });
-    var p = S.projects[idx];
+    list.forEach(function (p, i) { if (p.slug === slug) idx = i; });
+    var p = list[idx];
     if (!p) { el("app").innerHTML = '<div class="wrap section"><p>Project not found. <a href="index.html#work">Back to work</a></p></div>'; return; }
 
     var h = '<article class="wrap project">';
-    h += '<p class="crumb"><a href="index.html#work">Work</a></p>';
+    h += '<p class="crumb">' + (isBA ? '<a href="business-analytics.html">Business Analytics</a>' : '<a href="index.html#work">Work</a>') + "</p>";
     h += '<header class="project-head"><div class="work-top"><span class="kicker">' + esc(p.kind) + "</span>" + statusPill(p) + "</div>";
     h += "<h1>" + esc(p.title) + "</h1>";
     if (!(p.questionDraft && !PREVIEW)) {
@@ -261,10 +289,12 @@
     h += downloads(p);
     h += "</div></div>";
 
-    var prev = S.projects[(idx - 1 + S.projects.length) % S.projects.length];
-    var next = S.projects[(idx + 1) % S.projects.length];
-    h += '<nav class="pager" aria-label="More projects"><a href="' + prev.slug + '.html"><span class="label-inline">Previous</span> ' + esc(prev.title) + "</a>" +
-      '<a href="' + next.slug + '.html"><span class="label-inline">Next</span> ' + esc(next.title) + "</a></nav>";
+    if (list.length > 1) {
+      var prev = list[(idx - 1 + list.length) % list.length];
+      var next = list[(idx + 1) % list.length];
+      h += '<nav class="pager" aria-label="More projects"><a href="' + prev.slug + '.html"><span class="label-inline">Previous</span> ' + esc(prev.title) + "</a>" +
+        '<a href="' + next.slug + '.html"><span class="label-inline">Next</span> ' + esc(next.title) + "</a></nav>";
+    }
     h += "</article>";
     el("app").innerHTML = h;
     document.title = p.title + " · " + S.person.name;
@@ -272,5 +302,5 @@
 
   el("site-header").innerHTML = header();
   el("site-footer").innerHTML = footer();
-  if (page === "home") renderHome(); else renderProject();
+  if (page === "home") renderHome(); else if (page === "analytics") renderAnalytics(); else renderProject();
 })();
