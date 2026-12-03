@@ -1,35 +1,23 @@
 /* Layout: a research-note page. A narrow details rail beside a ~65ch reading
    column; tables and charts sit in the reading column at full width. */
 :root {
-  --paper: #f8f3ec;      /* cream */
-  --paper-2: #f0e7db;    /* deeper cream for panels */
-  --ink: #1b2a44;        /* navy, body text */
-  --ink-2: #4b5671;      /* muted navy */
-  --rule: #d8ccbd;
-  --accent: #7b2a3f;     /* burgundy */
-  --blush: #f3dfdc;      /* pink */
-  --blush-ink: #6c2436;
-  --bar-pos: #1b2a44;
-  --bar-neg: #7b2a3f;
-  --bar-2: #c98a98;
-  --fc-band: rgba(27, 42, 68, 0.045);
+  /* Navy theme for every visitor (Eva asked for no cream background). */
+  --paper: #121a2a;      /* deep navy page */
+  --paper-2: #1a2438;    /* lighter navy for panels */
+  --ink: #eee7dc;        /* warm off-white text */
+  --ink-2: #b9bfcd;      /* muted text */
+  --rule: #33405a;
+  --accent: #e6a8b6;     /* soft rose accent */
+  --blush: #3a2532;
+  --blush-ink: #f4cdd5;
+  --bar-pos: #d9d2c6;
+  --bar-neg: #e6a8b6;
+  --bar-2: #9b5d6c;
+  --fc-band: rgba(238, 231, 220, 0.05);
   --display: "Newsreader", Georgia, "Times New Roman", serif;
   --text: "Source Serif 4", Georgia, "Times New Roman", serif;
   --measure: 40rem;
   --wrap: 68rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #121a2a; --paper-2: #1a2438; --ink: #eee7dc; --ink-2: #b9bfcd;
-    --rule: #33405a; --accent: #e6a8b6; --blush: #3a2532; --blush-ink: #f4cdd5;
-    --bar-pos: #d9d2c6; --bar-neg: #e6a8b6; --bar-2: #9b5d6c; --fc-band: rgba(238, 231, 220, 0.05);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #121a2a; --paper-2: #1a2438; --ink: #eee7dc; --ink-2: #b9bfcd;
-  --rule: #33405a; --accent: #e6a8b6; --blush: #3a2532; --blush-ink: #f4cdd5;
-  --bar-pos: #d9d2c6; --bar-neg: #e6a8b6; --bar-2: #9b5d6c; --fc-band: rgba(238, 231, 220, 0.05);
   color-scheme: dark;
 }
 
@@ -236,3 +224,16 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 @media (min-width: 640px) { .hero-photo img { aspect-ratio: 21 / 8; } }
 .thumb-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: var(--paper-2); }
 .credits { font-size: 0.8125rem; }
+/* Company logos (official files) */
+.work-item.has-logo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.logo-tile { display: flex; align-items: center; justify-content: center; gap: 24px; height: 76px; padding: 12px 18px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); text-decoration: none; }
+.logo-tile .logo-svg { display: block; width: auto; height: 22px; max-width: 42%; }
+.logo-tile .logo-img, .project-logos .logo-img { display: block; width: 52px; height: 52px; border-radius: 10px; }
+@media (min-width: 640px) {
+  .work-item.has-logo { grid-template-columns: 184px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .logo-tile { flex-direction: column; gap: 14px; height: 120px; margin-top: 4px; }
+  .logo-tile .logo-svg { width: 100%; max-width: 140px; height: auto; max-height: 30px; }
+  .logo-tile.multi .logo-svg { max-height: 24px; }
+}
+.project-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-bottom: 22px; color: var(--ink); }
+.project-logos .logo-svg { display: block; width: auto; height: 28px; max-width: 100%; }

@@ -217,6 +217,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "elf-waldencast",
+      logos: ["elf", "waldencast"],
       thumb: "merger",
       company: "e.l.f. Beauty / Waldencast",
       title: "e.l.f. Beauty / Waldencast Acquisition",
@@ -325,6 +326,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "gaming-corp",
+      logos: ["midnight"],
       thumb: "venture",
       company: "Midnight Gaming Corporation",
       title: "Gaming Corp. Valuation Model",
@@ -412,6 +414,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "johnson-johnson",
+      logos: ["jnj"],
       thumb: "health",
       company: "Johnson & Johnson",
       title: "Johnson & Johnson: Equity and Credit",

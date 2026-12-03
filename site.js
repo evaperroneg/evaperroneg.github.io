@@ -237,8 +237,18 @@
     return '<svg class="thumb" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">' +
       '<rect class="t-bg" x="0" y="0" width="120" height="120" rx="6"/>' + THUMBS[key] + "</svg>";
   }
+  function logoMarks(p) {
+    var L = window.LOGOS || {};
+    return (p.logos || []).map(function (k) {
+      if (k === "midnight") return '<img class="logo-img" src="midnight-gaming-logo.jpg" alt="Midnight Gaming Corporation" width="94" height="94">';
+      return L[k] || "";
+    }).join("");
+  }
   function unsplash(src, w, h) { return src + "?auto=format&fit=crop&w=" + w + (h ? "&h=" + h : "") + "&q=70"; }
   function thumbLink(p) {
+    if (p.logos && p.logos.length) {
+      return '<a class="logo-tile' + (p.logos.length > 1 ? " multi" : "") + '" href="' + p.slug + '.html" tabindex="-1" aria-hidden="true">' + logoMarks(p) + "</a>";
+    }
     var t = p.photo
       ? '<img class="thumb-photo" src="' + unsplash(p.photo.src, 264, 264) + '" srcset="' + unsplash(p.photo.src, 152, 152) + " 152w, " +
         unsplash(p.photo.src, 264, 264) + " 264w, " + unsplash(p.photo.src, 400, 400) + ' 400w" sizes="(min-width: 640px) 132px, 76px" alt="" loading="lazy" width="132" height="132">'
@@ -253,7 +263,7 @@
       var q = p.questionDraft && !PREVIEW ? "" :
         '<p class="question">' + esc(p.question) + (p.questionDraft ? ' <span class="placeholder">draft</span>' : "") + "</p>";
       var t = thumbLink(p);
-      return '<li class="work-item' + (t ? " has-thumb" : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
+      return '<li class="work-item' + (t ? (p.logos && p.logos.length ? " has-logo" : " has-thumb") : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
         '<h3><a href="' + p.slug + '.html">' + esc(p.title) + "</a></h3>" + q +
         '<p class="summary">' + esc(p.summary) + "</p>" +
         '<p class="kind">' + esc(p.kind) + "</p></div></li>";
@@ -292,7 +302,7 @@
   /* ---------- business analytics ---------- */
   function workItem(p) {
     var t = thumbLink(p);
-    return '<li class="work-item' + (t ? " has-thumb" : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
+    return '<li class="work-item' + (t ? (p.logos && p.logos.length ? " has-logo" : " has-thumb") : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
       '<h3><a href="' + p.slug + '.html">' + esc(p.title) + "</a></h3>" +
       '<p class="question">' + esc(p.question) + "</p>" +
       '<p class="summary">' + esc(p.summary) + "</p>" +
@@ -319,7 +329,7 @@
 
     var h = '<article class="wrap project">';
     h += '<p class="crumb">' + (isBA ? '<a href="business-analytics.html">Business Analytics</a>' : '<a href="index.html#work">Work</a>') + "</p>";
-    h += '<header class="project-head"><div class="work-top"><span class="kicker">' + esc(p.kind) + "</span>" + statusPill(p) + "</div>";
+    h += '<header class="project-head">' + (p.logos && p.logos.length ? '<div class="project-logos">' + logoMarks(p) + "</div>" : "") + '<div class="work-top"><span class="kicker">' + esc(p.kind) + "</span>" + statusPill(p) + "</div>";
     h += "<h1>" + esc(p.title) + "</h1>";
     if (!(p.questionDraft && !PREVIEW)) {
       h += '<p class="dek">' + esc(p.question) + (p.questionDraft ? ' <span class="placeholder">draft</span>' : "") + "</p>";
