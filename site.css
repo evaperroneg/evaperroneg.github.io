@@ -252,3 +252,16 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 .hero-band .lede { text-shadow: 0 1px 14px rgba(10, 15, 28, 0.55); }
 .hero-band + .section { border-top: 0; }
 @media (min-width: 720px) { .hero-band .hero { padding-block: 112px 120px; } }
+
+/* Language switch (English / Español) */
+.nav .lang-link { color: var(--accent); }
+.nav .lang-link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* CV download beside the CV heading on narrow screens (wide screens use the two-column layout) */
+.cv-links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 899px) {
+  .cv-section { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .cv-section > h2 { margin: 0; }
+  .cv-section .prose { flex: 1 1 12rem; }
+  .cv-section .cv-links { margin: 0; }
+}

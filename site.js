@@ -8,6 +8,37 @@
   var page = body.getAttribute("data-page") || "home"; // "home", "analytics" or "project"
   var slug = body.getAttribute("data-project") || "";
 
+  /* ---------- language: English pages at the root, Spanish pages in /es/ ---------- */
+  var ES = (document.documentElement.getAttribute("lang") || "en").slice(0, 2) === "es";
+  var ROOT = ES ? "../" : "";            // files (PDF, Excel, images) live at the site root
+  var T = ES ? {
+    skip: "Saltar al contenido", navLabel: "Principal", work: "Proyectos", analytics: "Analytics", about: "Sobre mí", cv: "CV", contact: "Contacto",
+    otherLang: "English", otherLangCode: "en", otherLangLabel: "View this page in English",
+    disclaimer: "Los proyectos de este sitio son análisis académicos o independientes y no constituyen asesoramiento de inversión.",
+    status: { "In progress": "En curso", "Draft": "Borrador" },
+    forecast: "Proyección", reported: "Reportado", year: "Año", chartData: "Datos del gráfico",
+    reportAndModel: "Informe y modelo", pending: "pendiente de aprobación", dlReport: "Descargar informe (PDF)", download: "Descargar",
+    someProjects: "Algunos de mis proyectos", alsoSee: "Ver también", email: "Correo", onLinkedIn: "Eva Perrone en LinkedIn",
+    cvMain: "Descargar CV (PDF)", cvOther: "CV in English (PDF)",
+    projects: "Proyectos", notFound: "Proyecto no encontrado.", backToWork: "Volver a proyectos", details: "Detalles del proyecto",
+    plannedScope: "Alcance previsto", conclusion: "Conclusión", whatItMeans: "Qué significa.", findings: "Hallazgos",
+    method: "Método y supuestos clave", risks: "Riesgos y limitaciones", more: "Más proyectos", previous: "Anterior", next: "Siguiente"
+  } : {
+    skip: "Skip to content", navLabel: "Main", work: "Work", analytics: "Analytics", about: "About", cv: "CV", contact: "Contact",
+    otherLang: "Español", otherLangCode: "es", otherLangLabel: "Ver esta página en español",
+    disclaimer: "The projects on this site are academic or independent analyses and are not investment advice.",
+    status: {},
+    forecast: "Forecast", reported: "Reported", year: "Year", chartData: "Chart data",
+    reportAndModel: "Report and model", pending: "pending approval", dlReport: "Download report (PDF)", download: "Download",
+    someProjects: "Some of my projects", alsoSee: "Also see", email: "Email", onLinkedIn: "Eva Perrone on LinkedIn",
+    cvMain: "Download CV (PDF, English)", cvOther: "CV en español (PDF)",
+    projects: "Projects", notFound: "Project not found.", backToWork: "Back to work", details: "Project details",
+    plannedScope: "Planned scope", conclusion: "Conclusion", whatItMeans: "What it means.", findings: "Findings",
+    method: "Method and key assumptions", risks: "Risks and limitations", more: "More projects", previous: "Previous", next: "Next"
+  };
+  function pageFile() { return page === "home" ? "" : page === "analytics" ? "business-analytics.html" : slug + ".html"; }
+  function otherLangHref() { return (ES ? "../" : "es/") + pageFile(); }
+
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -27,20 +58,21 @@
   function header() {
     var home = page === "home" ? "" : "index.html";
     var hasAnalytics = S.analytics && S.analytics.projects && S.analytics.projects.length;
-    var links = [["Work", "#work"], ["Analytics", "business-analytics.html"], ["About", "#about"], ["CV", "#cv"], ["Contact", "#contact"]]
-      .filter(function (l) { return l[0] !== "CV" || S.person.cv.ready || PREVIEW; })    // no CV link until the PDF exists
-      .filter(function (l) { return l[0] !== "Analytics" || hasAnalytics; });
+    var links = [["work", "#work"], ["analytics", "business-analytics.html"], ["about", "#about"], ["cv", "#cv"], ["contact", "#contact"]]
+      .filter(function (l) { return l[0] !== "cv" || S.person.cv.ready || PREVIEW; })    // no CV link until the PDF exists
+      .filter(function (l) { return l[0] !== "analytics" || hasAnalytics; });
     return (
-      '<a class="skip" href="#main">Skip to content</a>' +
+      '<a class="skip" href="#main">' + T.skip + "</a>" +
       (PREVIEW ? '<div class="preview-bar" role="note">Private preview: placeholders are marked and are hidden in the public version.</div>' : "") +
       '<header class="site-header"><div class="wrap header-row">' +
       '<a class="wordmark" href="' + (home || "#top") + '">' + esc(S.person.name) + "</a>" +
-      '<nav aria-label="Main"><ul class="nav">' +
+      '<nav aria-label="' + T.navLabel + '"><ul class="nav">' +
       links.map(function (l) {
         var href = l[1].charAt(0) === "#" ? home + l[1] : l[1];
-        var cur = l[0] === "Analytics" && (page === "analytics" || inAnalytics(slug)) ? ' aria-current="page"' : "";
-        return '<li><a href="' + href + '"' + cur + ">" + l[0] + "</a></li>";
+        var cur = l[0] === "analytics" && (page === "analytics" || inAnalytics(slug)) ? ' aria-current="page"' : "";
+        return '<li><a href="' + href + '"' + cur + ">" + T[l[0]] + "</a></li>";
       }).join("") +
+      '<li class="lang"><a class="lang-link" href="' + otherLangHref() + '" hreflang="' + T.otherLangCode + '" lang="' + T.otherLangCode + '" aria-label="' + T.otherLangLabel + '">' + T.otherLang + "</a></li>" +
       "</ul></nav></div></header>"
     );
   }
@@ -49,7 +81,7 @@
     return (
       '<footer class="site-footer"><div class="wrap footer-row">' +
       "<p>" + esc(S.person.name) + " · " + esc(S.person.title) + "</p>" +
-      "<p>The projects on this site are academic or independent analyses and are not investment advice.</p>" +
+      "<p>" + T.disclaimer + "</p>" +
       (S.photoCredits && document.body.getAttribute("data-page") === "home" ? '<p class="credits">' + esc(S.photoCredits) + "</p>" : "") +
       "</div></footer>"
     );
@@ -57,9 +89,9 @@
 
   /* ---------- small builders ---------- */
   function statusPill(p) {
-    if (!/progress/i.test(p.status || "")) return "";   // only work in progress is labeled
+    if (!/progress|draft/i.test(p.status || "")) return "";   // only drafts and work in progress are labeled
     var cls = "pill pill-progress";
-    return '<span class="' + cls + '">' + esc(p.status) + "</span>";
+    return '<span class="' + cls + '">' + esc(T.status[p.status] || p.status) + "</span>";
   }
 
   function metaList(items) {
@@ -129,8 +161,8 @@
     if (c.forecastFrom != null) {
       var fx = m.l + band * c.forecastFrom;
       svg += '<rect x="' + fx + '" y="' + m.t + '" width="' + (m.l + iw - fx) + '" height="' + ih + '" class="fc-band"/>';
-      svg += '<text x="' + (fx + 6) + '" y="' + (m.t + 14) + '" class="fc-label">Forecast</text>';
-      svg += '<text x="' + (fx - 6) + '" y="' + (m.t + 14) + '" class="fc-label" text-anchor="end">Reported</text>';
+      svg += '<text x="' + (fx + 6) + '" y="' + (m.t + 14) + '" class="fc-label">' + T.forecast + "</text>";
+      svg += '<text x="' + (fx - 6) + '" y="' + (m.t + 14) + '" class="fc-label" text-anchor="end">' + T.reported + "</text>";
     }
     // gridlines and ticks
     sc.ticks.forEach(function (t) {
@@ -166,8 +198,8 @@
     var rows = c.type === "pairs"
       ? c.labels.map(function (l, i) { return [l].concat(c.series.map(function (s) { return fmt(s.values[i], c.format); })); })
       : c.labels.map(function (l, i) { return [l, fmt(c.values[i], c.format)]; });
-    var head = c.type === "pairs" ? [c.labelHead || "Year"].concat(c.series.map(function (s) { return s.name; })) : [c.labelHead || "Year", c.unit];
-    var dataTable = '<details class="chart-data"><summary>Chart data</summary>' +
+    var head = c.type === "pairs" ? [c.labelHead || T.year].concat(c.series.map(function (s) { return s.name; })) : [c.labelHead || T.year, c.unit];
+    var dataTable = '<details class="chart-data"><summary>' + T.chartData + '</summary>' +
       table({ caption: c.title, unit: c.unit, head: head, rows: rows }) + "</details>";
 
     return '<figure class="chart"><figcaption class="chart-title">' + esc(c.title) +
@@ -179,11 +211,11 @@
   function downloads(p) {
     var items = (p.downloads || []).filter(function (d) { return PREVIEW || d.ready; });
     if (!items.length) return "";
-    return '<section class="block" aria-labelledby="dl-h"><h2 id="dl-h">' + esc(p.downloadsTitle || "Report and model") + '</h2><ul class="downloads">' +
+    return '<section class="block" aria-labelledby="dl-h"><h2 id="dl-h">' + esc(p.downloadsTitle || T.reportAndModel) + '</h2><ul class="downloads">' +
       items.map(function (d) {
         return d.ready
-          ? '<li><a href="' + esc(d.file) + '" download>' + esc(d.label) + "</a></li>"
-          : '<li><span class="pending">' + esc(d.label) + ' <span class="placeholder">pending approval</span></span></li>';
+          ? '<li><a href="' + ROOT + esc(d.file) + '" download>' + esc(d.label) + "</a></li>"
+          : '<li><span class="pending">' + esc(d.label) + ' <span class="placeholder">' + T.pending + "</span></span></li>";
       }).join("") + "</ul></section>";
   }
 
@@ -192,8 +224,8 @@
     if (!items.length) return "";
     items.sort(function (a, b) { return /\.(xlsx|ipynb)$/.test(b.file) - /\.(xlsx|ipynb)$/.test(a.file); });
     return '<p class="top-downloads">' + items.map(function (d, i) {
-      var label = /^Report/.test(d.label) ? "Download report (PDF)" : "Download " + d.label;
-      return '<a class="button' + (i ? " ghost" : " solid") + '" href="' + esc(d.file) + '" download>' + esc(label) + "</a>";
+      var label = /\.pdf$/i.test(d.file) ? T.dlReport : T.download + " " + (ES ? d.label.charAt(0).toLowerCase() + d.label.slice(1) : d.label);
+      return '<a class="button' + (i ? " ghost" : " solid") + '" href="' + ROOT + esc(d.file) + '" download>' + esc(label) + "</a>";
     }).join(" ") + "</p>";
   }
 
@@ -240,7 +272,7 @@
   function logoMarks(p) {
     var L = window.LOGOS || {};
     return (p.logos || []).map(function (k) {
-      if (k === "midnight") return '<img class="logo-img" src="midnight-gaming-logo.jpg" alt="Midnight Gaming Corporation" width="94" height="94">';
+      if (k === "midnight") return '<img class="logo-img" src="' + ROOT + 'midnight-gaming-logo.jpg" alt="Midnight Gaming Corporation" width="94" height="94">';
       return L[k] || "";
     }).join("");
   }
@@ -269,9 +301,10 @@
         '<p class="kind">' + esc(p.kind) + "</p></div></li>";
     }).join("");
 
+    var cvMain = ES && P.cv.es ? P.cv.es : P.cv.en, cvOther = ES ? P.cv.en : P.cv.es;
     var cvLinks = P.cv.ready
-      ? '<a class="button" href="' + esc(P.cv.en) + '">Download CV (PDF, English)</a>' +
-        (P.cv.es ? ' <a class="button ghost" href="' + esc(P.cv.es) + '">CV en español (PDF)</a>' : "")
+      ? '<a class="button" href="' + ROOT + esc(cvMain) + '">' + T.cvMain + "</a>" +
+        (cvOther ? ' <a class="button ghost" href="' + ROOT + esc(cvOther) + '">' + T.cvOther + "</a>" : "")
       : (PREVIEW ? '<span class="pending">CV (PDF, English) <span class="placeholder">pending your Word export</span></span>' : "");
 
     el("app").innerHTML =
@@ -283,20 +316,20 @@
       "<h1>" + esc(P.name) + "</h1>" +
       S.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" + (S.heroPhoto ? "</div>" : "") +
 
-      '<section class="wrap section" id="work" aria-labelledby="work-h"><h2 id="work-h">Some of my projects</h2>' +
+      '<section class="wrap section" id="work" aria-labelledby="work-h"><h2 id="work-h">' + T.someProjects + "</h2>" +
       '<ul class="work-list">' + work + "</ul>" +
-      (analyticsList().length ? '<p class="see-also">Also see <a href="business-analytics.html">Business Analytics</a>: ' + esc(S.analytics.teaser) + "</p>" : "") +
+      (analyticsList().length ? '<p class="see-also">' + T.alsoSee + ' <a href="business-analytics.html">Business Analytics</a>: ' + esc(S.analytics.teaser) + "</p>" : "") +
       "</section>" +
 
-      '<section class="wrap section two-col" id="about" aria-labelledby="about-h"><h2 id="about-h">About</h2><div class="prose">' +
+      '<section class="wrap section two-col" id="about" aria-labelledby="about-h"><h2 id="about-h">' + T.about + '</h2><div class="prose">' +
       S.about.paragraphs.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
       metaList(S.about.facts) + "</div></section>" +
 
-      (cvLinks ? '<section class="wrap section two-col" id="cv" aria-labelledby="cv-h"><h2 id="cv-h">CV</h2><div class="prose"><p>' + cvLinks + "</p></div></section>" : "") +
+      (cvLinks ? '<section class="wrap section two-col cv-section" id="cv" aria-labelledby="cv-h"><h2 id="cv-h">' + T.cv + '</h2><div class="prose"><p class="cv-links">' + cvLinks + "</p></div></section>" : "") +
 
-      '<section class="wrap section two-col" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2><div class="prose">' +
-      '<dl class="meta"><div><dt>Email</dt><dd><a href="mailto:' + esc(P.email) + '">' + esc(P.email) + "</a></dd></div>" +
-      '<div><dt>LinkedIn</dt><dd><a href="' + esc(P.linkedin) + '" rel="noopener">Eva Perrone on LinkedIn</a></dd></div></dl></div></section>';
+      '<section class="wrap section two-col" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">' + T.contact + '</h2><div class="prose">' +
+      '<dl class="meta"><div><dt>' + T.email + '</dt><dd><a href="mailto:' + esc(P.email) + '">' + esc(P.email) + "</a></dd></div>" +
+      '<div><dt>LinkedIn</dt><dd><a href="' + esc(P.linkedin) + '" rel="noopener">' + T.onLinkedIn + '</a></dd></div></dl></div></section>';
   }
 
   /* ---------- business analytics ---------- */
@@ -313,7 +346,7 @@
     el("app").innerHTML =
       '<section class="hero wrap" id="top"><p class="kicker">' + esc(A.kicker) + "</p><h1>" + esc(A.title) + "</h1>" +
       A.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" +
-      '<section class="wrap section" aria-labelledby="ba-h"><h2 id="ba-h">Projects</h2><ul class="work-list">' +
+      '<section class="wrap section" aria-labelledby="ba-h"><h2 id="ba-h">' + T.projects + '</h2><ul class="work-list">' +
       A.projects.map(workItem).join("") + "</ul></section>";
     document.title = A.title + " · " + S.person.name;
   }
@@ -325,10 +358,10 @@
     var idx = -1;
     list.forEach(function (p, i) { if (p.slug === slug) idx = i; });
     var p = list[idx];
-    if (!p) { el("app").innerHTML = '<div class="wrap section"><p>Project not found. <a href="index.html#work">Back to work</a></p></div>'; return; }
+    if (!p) { el("app").innerHTML = '<div class="wrap section"><p>' + T.notFound + ' <a href="index.html#work">' + T.backToWork + '</a></p></div>'; return; }
 
     var h = '<article class="wrap project">';
-    h += '<p class="crumb">' + (isBA ? '<a href="business-analytics.html">Business Analytics</a>' : '<a href="index.html#work">Work</a>') + "</p>";
+    h += '<p class="crumb">' + (isBA ? '<a href="business-analytics.html">Business Analytics</a>' : '<a href="index.html#work">' + T.work + "</a>") + "</p>";
     h += '<header class="project-head">' + (p.logos && p.logos.length ? '<div class="project-logos">' + logoMarks(p) + "</div>" : "") + '<div class="work-top"><span class="kicker">' + esc(p.kind) + "</span>" + statusPill(p) + "</div>";
     h += "<h1>" + esc(p.title) + "</h1>";
     if (!(p.questionDraft && !PREVIEW)) {
@@ -336,26 +369,27 @@
     }
     h += topDownloads(p) + logo(p) + "</header>";
 
-    h += '<div class="project-grid"><aside class="rail" aria-label="Project details">' + metaList(p.meta) + "</aside><div class=\"main-col\">";
+    h += '<div class="project-grid"><aside class="rail" aria-label="' + T.details + '">' + metaList(p.meta) + "</aside><div class=\"main-col\">";
 
     if (p.inProgressNote) {
       h += '<section class="block note-progress"><p>' + esc(p.inProgressNote) + "</p></section>";
-      h += '<section class="block"><h2>Planned scope</h2><ul class="plain">' + p.plan.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
+      h += '<section class="block"><h2>' + T.plannedScope + '</h2><ul class="plain">' + p.plan.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
     } else {
-      h += '<section class="block conclusion" aria-labelledby="c-h"><h2 id="c-h" class="label">Conclusion</h2><p class="conclusion-text">' + esc(p.conclusion) + "</p>" +
-        '<p><span class="label-inline">What it means.</span> ' + esc(p.implication) + "</p></section>";
+      if (p.draftNote) h += '<section class="block note-progress note-draft"><p>' + esc(p.draftNote) + "</p></section>";
+      h += '<section class="block conclusion" aria-labelledby="c-h"><h2 id="c-h" class="label">' + T.conclusion + '</h2><p class="conclusion-text">' + esc(p.conclusion) + "</p>" +
+        '<p><span class="label-inline">' + T.whatItMeans + '</span> ' + esc(p.implication) + "</p></section>";
       if (p.context) h += '<p class="context">' + esc(p.context) + "</p>";
       if (p.chart) h += chart(p.chart);
-      h += '<section class="block"><h2>Findings</h2><ul class="findings">' + p.findings.map(function (f) {
+      h += '<section class="block"><h2>' + T.findings + '</h2><ul class="findings">' + p.findings.map(function (f) {
         return "<li><strong>" + esc(f.head) + "</strong> " + esc(f.text) + "</li>";
       }).join("") + "</ul></section>";
       if (p.credit) {
         h += '<section class="block" aria-labelledby="credit-h"><h2 id="credit-h">' + esc(p.credit.title) + "</h2>" +
           p.credit.text.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + table(p.credit.table) + "</section>";
       }
-      h += '<section class="block"><h2>Method and key assumptions</h2><ul class="plain">' + p.methods.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
+      h += '<section class="block"><h2>' + T.method + '</h2><ul class="plain">' + p.methods.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
       (p.tables || []).forEach(function (t) { h += table(t); });
-      h += '<section class="block"><h2>Risks and limitations</h2><ul class="plain">' + p.risks.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
+      h += '<section class="block"><h2>' + T.risks + '</h2><ul class="plain">' + p.risks.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
     }
     h += downloads(p);
     h += "</div></div>";
@@ -363,9 +397,9 @@
     if (list.length > 1) {
       var prev = list[(idx - 1 + list.length) % list.length];
       var next = list[(idx + 1) % list.length];
-      h += '<nav class="pager" aria-label="More projects">' +
-        (prev.slug !== next.slug ? '<a href="' + prev.slug + '.html"><span class="label-inline">Previous</span> ' + esc(prev.title) + "</a>" : "<span></span>") +
-        '<a href="' + next.slug + '.html"><span class="label-inline">Next</span> ' + esc(next.title) + "</a></nav>";
+      h += '<nav class="pager" aria-label="' + T.more + '">' +
+        (prev.slug !== next.slug ? '<a href="' + prev.slug + '.html"><span class="label-inline">' + T.previous + '</span> ' + esc(prev.title) + "</a>" : "<span></span>") +
+        '<a href="' + next.slug + '.html"><span class="label-inline">' + T.next + '</span> ' + esc(next.title) + "</a></nav>";
     }
     h += "</article>";
     el("app").innerHTML = h;
