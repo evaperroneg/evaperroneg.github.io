@@ -13,6 +13,8 @@
 window.SITE = {
   preview: false,
   showThumbs: false,   // project illustrations on the list pages; switch on once approved
+  heroPhoto: { src: "https://images.unsplash.com/photo-1764131648259-eda1d4bcfe0a", position: "center 55%" },   // Boston skyline behind the name on the home page
+  photoCredits: "Boston skyline photo by Yilei (Jerry) Bao on Unsplash.",
 
   person: {
     name: "Eva Perrone",

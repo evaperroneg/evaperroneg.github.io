@@ -50,7 +50,7 @@
       '<footer class="site-footer"><div class="wrap footer-row">' +
       "<p>" + esc(S.person.name) + " · " + esc(S.person.title) + "</p>" +
       "<p>The projects on this site are academic or independent analyses and are not investment advice.</p>" +
-      (S.photoCredits ? '<p class="credits">' + esc(S.photoCredits) + "</p>" : "") +
+      (S.photoCredits && document.body.getAttribute("data-page") === "home" ? '<p class="credits">' + esc(S.photoCredits) + "</p>" : "") +
       "</div></footer>"
     );
   }
@@ -275,13 +275,13 @@
       : (PREVIEW ? '<span class="pending">CV (PDF, English) <span class="placeholder">pending your Word export</span></span>' : "");
 
     el("app").innerHTML =
-      '<section class="hero wrap' + (S.heroPhoto ? " has-photo" : "") + '" id="top">' +
-      (S.heroPhoto ? '<figure class="hero-photo"><img src="' + unsplash(S.heroPhoto.src, 1600) + '" srcset="' + unsplash(S.heroPhoto.src, 800) + " 800w, " +
-        unsplash(S.heroPhoto.src, 1600) + " 1600w, " + unsplash(S.heroPhoto.src, 2400) + ' 2400w" sizes="(min-width: 1100px) 68rem, 100vw" alt="' + esc(S.heroPhoto.alt) + '">' +
-        "<figcaption>" + esc(S.heroPhoto.caption) + "</figcaption></figure>" : "") +
+      (S.heroPhoto ? '<div class="hero-band"><img class="hero-bg" src="' + unsplash(S.heroPhoto.src, 1800) + '" srcset="' + unsplash(S.heroPhoto.src, 1200) + " 1200w, " +
+        unsplash(S.heroPhoto.src, 1800) + " 1800w, " + unsplash(S.heroPhoto.src, 2400) + ' 2400w" sizes="(orientation: portrait) 170vh, 100vw" alt="" fetchpriority="high"' +
+        (S.heroPhoto.position ? ' style="object-position: ' + esc(S.heroPhoto.position) + '"' : "") + ">" : "") +
+      '<section class="hero wrap" id="top">' +
       '<p class="kicker">' + esc(P.title) + "</p>" +
       "<h1>" + esc(P.name) + "</h1>" +
-      S.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" +
+      S.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" + (S.heroPhoto ? "</div>" : "") +
 
       '<section class="wrap section" id="work" aria-labelledby="work-h"><h2 id="work-h">Some of my projects</h2>' +
       '<ul class="work-list">' + work + "</ul>" +

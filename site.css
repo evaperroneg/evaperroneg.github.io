@@ -239,3 +239,16 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 .project-logos .logo-svg { display: block; width: auto; height: 28px; max-width: 100%; }
 .logo-tile .logo-svg.logo-mark { width: auto; height: 40px; max-height: none; }
 .project-logos .logo-svg.logo-mark { height: 44px; }
+
+/* Home: Boston skyline behind the name, tinted navy and fading into the page */
+.hero-band { position: relative; isolation: isolate; overflow: hidden; }
+.hero-band .hero-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 55%; filter: grayscale(1) contrast(1.08) brightness(1.1); }
+.hero-band::before { content: ""; position: absolute; inset: 0; z-index: -2; background: #33558f; mix-blend-mode: multiply; }
+.hero-band::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(18, 26, 42, 0.5) 0%, rgba(18, 26, 42, 0.2) 45%, rgba(18, 26, 42, 0) 70%),
+    linear-gradient(180deg, rgba(18, 26, 42, 0.45) 0%, rgba(18, 26, 42, 0.12) 30%, rgba(18, 26, 42, 0.45) 70%, var(--paper) 100%); }
+.hero-band .hero { padding-block: 72px 96px; }
+.hero-band .lede { text-shadow: 0 1px 14px rgba(10, 15, 28, 0.55); }
+.hero-band + .section { border-top: 0; }
+@media (min-width: 720px) { .hero-band .hero { padding-block: 112px 120px; } }
