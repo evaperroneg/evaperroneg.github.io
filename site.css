@@ -212,3 +212,19 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 @media print { .site-header nav, .preview-bar, .pager, .chart-data { display: none; } }
 .see-also { margin: 1.5rem 0 0; max-width: var(--measure); color: var(--ink-2); }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
+/* Project thumbnails (original line illustrations) */
+.work-item.has-thumb { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: start; }
+.work-body { min-width: 0; }
+.thumb-link { display: block; line-height: 0; margin-top: 4px; }
+.thumb { width: 100%; height: auto; display: block; }
+.t-bg { fill: var(--paper-2); }
+.t-ln, .t-ac, .t-base { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.t-ln { stroke: var(--ink); } .t-ac { stroke: var(--accent); } .t-base { stroke: var(--rule); }
+.t-soft { fill: var(--blush); } .t-soft2 { fill: var(--blush); stroke: var(--ink); stroke-width: 1.5; }
+.t-dot { fill: var(--paper-2); stroke: var(--ink); stroke-width: 2; } .t-dot2 { fill: var(--paper-2); stroke: var(--accent); stroke-width: 2; }
+.t-fillac { fill: var(--accent); } .t-num { font: 600 18px var(--display); fill: var(--ink); }
+@media (min-width: 640px) { .work-item.has-thumb { grid-template-columns: 132px minmax(0, 1fr); gap: 28px; } }
+/* Download buttons at the top of project pages */
+.top-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.button.solid { background: var(--accent); color: var(--paper); }
+.button.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }

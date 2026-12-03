@@ -186,9 +186,59 @@
       }).join("") + "</ul></section>";
   }
 
+  function topDownloads(p) {
+    var items = (p.downloads || []).filter(function (d) { return d.ready; });
+    if (!items.length) return "";
+    items.sort(function (a, b) { return /\.(xlsx|ipynb)$/.test(b.file) - /\.(xlsx|ipynb)$/.test(a.file); });
+    return '<p class="top-downloads">' + items.map(function (d, i) {
+      var label = /^Report/.test(d.label) ? "Download report (PDF)" : "Download " + d.label;
+      return '<a class="button' + (i ? " ghost" : " solid") + '" href="' + esc(d.file) + '" download>' + esc(label) + "</a>";
+    }).join(" ") + "</p>";
+  }
+
   function logo(p) {
     if (p.logo) return '<img class="logo" src="' + esc(p.logo) + '" alt="' + esc(p.company) + ' logo">';
     return PREVIEW ? '<span class="logo-slot" aria-hidden="true">Logo: ' + esc(p.company) + "</span>" : "";
+  }
+
+  // Original line illustrations (no company marks). Classes take the site's colour tokens, so they follow light/dark mode.
+  var THUMBS = {
+    // two firms combining: overlapping circles, overlap shaded
+    merger:
+      '<circle class="t-ln" cx="47" cy="62" r="25"/><circle class="t-ac" cx="73" cy="62" r="25"/>' +
+      '<path class="t-soft" d="M60 40.6a25 25 0 0 1 0 42.8a25 25 0 0 1 0-42.8z"/>' +
+      '<path class="t-ac" d="M88 26v10M83 31h10"/>',
+    // venture model: moon over a rising line
+    venture:
+      '<path class="t-ac" d="M38 20a14 14 0 1 0 12 21a11 11 0 1 1-12-21z"/>' +
+      '<path class="t-base" d="M22 94h76"/>' +
+      '<path class="t-ln" d="M24 86l18-10 14 6 16-20 22-14"/>' +
+      '<circle class="t-dot" cx="42" cy="76" r="3"/><circle class="t-dot" cx="56" cy="82" r="3"/><circle class="t-dot" cx="72" cy="62" r="3"/><circle class="t-dot" cx="94" cy="48" r="3"/>',
+    // healthcare equity and credit: capsule over bars
+    health:
+      '<path class="t-base" d="M22 96h76"/>' +
+      '<path class="t-ln" d="M30 96V82M44 96V74M58 96V66"/>' +
+      '<g transform="rotate(-40 80 40)"><rect class="t-ln" x="60" y="30" width="40" height="20" rx="10"/>' +
+      '<path class="t-fillac" d="M80 30h10a10 10 0 0 1 0 20H80z"/><path class="t-ln" d="M80 30v20"/></g>',
+    // silver medal with ribbon
+    medal:
+      '<path class="t-ln" d="M46 20l12 32"/><path class="t-ac" d="M74 20L62 52"/>' +
+      '<circle class="t-ln" cx="60" cy="74" r="22"/><circle class="t-soft2" cx="60" cy="74" r="15"/>' +
+      '<text class="t-num" x="60" y="80" text-anchor="middle">2</text>',
+    // city listing: house with a location pin
+    listing:
+      '<path class="t-base" d="M20 96h80"/>' +
+      '<path class="t-ln" d="M30 96V62l24-18 24 18v34"/><path class="t-ln" d="M48 96V78h12v18"/>' +
+      '<path class="t-ac" d="M88 54c-8-9-12-15-12-21a12 12 0 0 1 24 0c0 6-4 12-12 21z"/><circle class="t-dot2" cx="88" cy="33" r="4"/>'
+  };
+  function thumbSVG(key) {
+    if (!THUMBS[key]) return "";
+    return '<svg class="thumb" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">' +
+      '<rect class="t-bg" x="0" y="0" width="120" height="120" rx="6"/>' + THUMBS[key] + "</svg>";
+  }
+  function thumbLink(p) {
+    var t = (S.showThumbs || PREVIEW) ? thumbSVG(p.thumb) : "";   // illustrations go live once approved
+    return t ? '<a class="thumb-link" href="' + p.slug + '.html" tabindex="-1" aria-hidden="true">' + t + "</a>" : "";
   }
 
   /* ---------- home ---------- */
@@ -197,10 +247,11 @@
     var work = S.projects.map(function (p) {
       var q = p.questionDraft && !PREVIEW ? "" :
         '<p class="question">' + esc(p.question) + (p.questionDraft ? ' <span class="placeholder">draft</span>' : "") + "</p>";
-      return '<li class="work-item"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
+      var t = thumbLink(p);
+      return '<li class="work-item' + (t ? " has-thumb" : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
         '<h3><a href="' + p.slug + '.html">' + esc(p.title) + "</a></h3>" + q +
         '<p class="summary">' + esc(p.summary) + "</p>" +
-        '<p class="kind">' + esc(p.kind) + "</p></li>";
+        '<p class="kind">' + esc(p.kind) + "</p></div></li>";
     }).join("");
 
     var cvLinks = P.cv.ready
@@ -231,11 +282,12 @@
 
   /* ---------- business analytics ---------- */
   function workItem(p) {
-    return '<li class="work-item"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
+    var t = thumbLink(p);
+    return '<li class="work-item' + (t ? " has-thumb" : "") + '">' + t + '<div class="work-body"><div class="work-top"><span class="kicker">' + esc(p.company) + "</span>" + statusPill(p) + "</div>" +
       '<h3><a href="' + p.slug + '.html">' + esc(p.title) + "</a></h3>" +
       '<p class="question">' + esc(p.question) + "</p>" +
       '<p class="summary">' + esc(p.summary) + "</p>" +
-      '<p class="kind">' + esc(p.kind) + "</p></li>";
+      '<p class="kind">' + esc(p.kind) + "</p></div></li>";
   }
   function renderAnalytics() {
     var A = S.analytics;
@@ -263,7 +315,7 @@
     if (!(p.questionDraft && !PREVIEW)) {
       h += '<p class="dek">' + esc(p.question) + (p.questionDraft ? ' <span class="placeholder">draft</span>' : "") + "</p>";
     }
-    h += logo(p) + "</header>";
+    h += topDownloads(p) + logo(p) + "</header>";
 
     h += '<div class="project-grid"><aside class="rail" aria-label="Project details">' + metaList(p.meta) + "</aside><div class=\"main-col\">";
 
@@ -292,7 +344,8 @@
     if (list.length > 1) {
       var prev = list[(idx - 1 + list.length) % list.length];
       var next = list[(idx + 1) % list.length];
-      h += '<nav class="pager" aria-label="More projects"><a href="' + prev.slug + '.html"><span class="label-inline">Previous</span> ' + esc(prev.title) + "</a>" +
+      h += '<nav class="pager" aria-label="More projects">' +
+        (prev.slug !== next.slug ? '<a href="' + prev.slug + '.html"><span class="label-inline">Previous</span> ' + esc(prev.title) + "</a>" : "<span></span>") +
         '<a href="' + next.slug + '.html"><span class="label-inline">Next</span> ' + esc(next.title) + "</a></nav>";
     }
     h += "</article>";

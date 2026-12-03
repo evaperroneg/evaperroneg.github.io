@@ -12,6 +12,7 @@
 */
 window.SITE = {
   preview: false,
+  showThumbs: false,   // project illustrations on the list pages; switch on once approved
 
   person: {
     name: "Eva Perrone",
@@ -52,7 +53,76 @@ window.SITE = {
     projects: [
       /* ------------------------------------------------------------------ */
       {
+        slug: "airbnb-barcelona",
+        thumb: "listing",
+        company: "Inside Airbnb, Barcelona",
+        title: "Predicting Airbnb Prices in Barcelona",
+        logo: "",
+        status: "Completed",
+        kind: "Academic team project · Python · updated December 2026",
+        question: "Which listing characteristics explain the price of an Airbnb in Barcelona, and can they predict it?",
+        summary: "Data cleaning, exploratory analysis and linear regression in Python on 11,016 Barcelona listings, comparing four models.",
+        meta: [
+          ["Analysis date", "2024; updated December 2026"],
+          ["Course", "To confirm"],
+          ["Tools", "Python: pandas, scikit-learn, statsmodels, seaborn, matplotlib"],
+          ["Data", "Inside Airbnb, Barcelona listings (18,321 listings, 22 variables)"]
+        ],
+        conclusion: "Listing features explain little of the price. Beds and bedrooms have the strongest correlation with price (0.24), and the minimum number of nights is the most significant variable in the regression, but the models explain only about 7% of the variation in price (R² ≈ 0.07).",
+        implication: "Price depends mostly on factors that are not in the data, such as quality, amenities and exact location, and a few very expensive listings (up to 9,999 per night) dominate the errors. Adding neighbourhood and room type to the model, and modelling the logarithm of price, are the natural next steps.",
+        context: "Inside Airbnb’s Barcelona file has 18,321 listings and 22 variables. After removing listings without a rating and the outliers, 11,016 listings remain, 97% of the rated listings.",
+        chart: {
+          type: "bars",
+          title: "Average price by room type",
+          unit: "average price per night",
+          period: "11,016 listings",
+          labels: ["Entire home/apt", "Hotel room", "Private room", "Shared room"],
+          labelHead: "Room type",
+          values: [141.2, 127.8, 80.0, 84.9],
+          format: "num1",
+          source: "Source: project notebook."
+        },
+        findings: [
+          { head: "Bigger listings cost more, but the link is weak.", text: "Beds and bedrooms have the highest correlation with price, 0.24 each; rating has almost none (0.03)." },
+          { head: "Entire homes are the most expensive.", text: "Entire homes average 141.2 per night and hotel rooms 127.8, against 80.0 for private rooms and 84.9 for shared rooms." },
+          { head: "Minimum nights is the most significant variable.", text: "It has the lowest p-value in the regression. Holding the other variables constant, each extra required night goes with a price about 1.64 lower." },
+          { head: "The models explain about 7% of price.", text: "R² is 0.070 for the full model and 0.069 after removing the four variables that were not significant, so the simpler model performs just as well." }
+        ],
+        methods: [
+          "Cleaning: dropped identifiers, removed the 38% of listings without a rating, filled the remaining gaps with the mean and removed outliers while keeping 97% of the rows.",
+          "Exploration: histograms, boxplots, a correlation matrix and scatterplots of each variable against price.",
+          "Modelling: linear regression trained on 80% of the listings and tested on the other 20%, with variables selected by p-value, and the same models on min-max scaled data.",
+          "Evaluation: MSE, RMSE, R² and residual analysis."
+        ],
+        tables: [
+          {
+            caption: "Model comparison on the test set",
+            unit: "",
+            head: ["Model", "Variables", "R²", "RMSE"],
+            rows: [
+              ["1. All numeric variables", "12", "0.070", "225.24"],
+              ["2. Scaled data", "10", "0.069", "0.023 (scaled)"],
+              ["3. Without non-significant variables", "8", "0.069", "225.32"],
+              ["4. Scaled, without non-significant variables", "6", "0.068", "0.023 (scaled)"]
+            ],
+            source: "Source: project notebook."
+          }
+        ],
+        risks: [
+          "The data are a single snapshot of listings, so the models describe prices at that date rather than forecast future prices.",
+          "Neighbourhood and room type, which matter for price, were left out of the regression because they are text variables.",
+          "Prices are highly skewed (from 9 to 9,999) and the price outliers were kept, which inflates the errors.",
+          "Missing values were filled with the mean, and listings without a rating were removed."
+        ],
+        downloadsTitle: "Notebook",
+        downloads: [
+          { label: "Python notebook (.ipynb)", file: "Airbnb_Barcelona_Price_Model.ipynb", ready: true }
+        ]
+      },
+      /* ------------------------------------------------------------------ */
+      {
         slug: "olympic-medals",
+        thumb: "medal",
         company: "Olympic Games, 1896–2022",
         title: "Olympic Silver Medals and National Income",
         logo: "",
@@ -147,6 +217,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "elf-waldencast",
+      thumb: "merger",
       company: "e.l.f. Beauty / Waldencast",
       title: "e.l.f. Beauty / Waldencast Acquisition",
       logo: "",               // e.g. "elf-waldencast.svg" once supplied
@@ -254,6 +325,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "gaming-corp",
+      thumb: "venture",
       company: "Midnight Gaming Corporation",
       title: "Gaming Corp. Valuation Model",
       logo: "",
@@ -340,6 +412,7 @@ window.SITE = {
     /* ------------------------------------------------------------------ */
     {
       slug: "johnson-johnson",
+      thumb: "health",
       company: "Johnson & Johnson",
       title: "Johnson & Johnson: Equity and Credit",
       logo: "",
