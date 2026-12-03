@@ -54,6 +54,7 @@ window.SITE = {
       /* ------------------------------------------------------------------ */
       {
         slug: "airbnb-barcelona",
+        logos: ["airbnb"],
         thumb: "listing",
         company: "Inside Airbnb, Barcelona",
         title: "Predicting Airbnb Prices in Barcelona",
@@ -122,6 +123,7 @@ window.SITE = {
       /* ------------------------------------------------------------------ */
       {
         slug: "olympic-medals",
+        logos: ["olympic"],
         thumb: "medal",
         company: "Olympic Games, 1896–2022",
         title: "Olympic Silver Medals and National Income",

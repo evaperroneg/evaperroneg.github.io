@@ -237,3 +237,5 @@ tr.highlight th, tr.highlight td { background: var(--paper-2); }
 }
 .project-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-bottom: 22px; color: var(--ink); }
 .project-logos .logo-svg { display: block; width: auto; height: 28px; max-width: 100%; }
+.logo-tile .logo-svg.logo-mark { width: auto; height: 40px; max-height: none; }
+.project-logos .logo-svg.logo-mark { height: 44px; }
