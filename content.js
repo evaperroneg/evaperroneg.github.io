@@ -13,6 +13,8 @@
 window.SITE = {
   preview: false,
   showThumbs: false,   // project illustrations on the list pages; switch on once approved
+  heroPhoto: { src: "https://images.unsplash.com/photo-1764131648259-eda1d4bcfe0a", alt: "Boston skyline across the harbour at sunset, with a sailboat on the water", caption: "Boston, Massachusetts" },
+  photoCredits: "Photographs from Unsplash by Yilei (Jerry) Bao, Rosa Rafael, Florian Olivo, Christine Sandu, Florian Schmetz and Erwan Hesry.",
 
   person: {
     name: "Eva Perrone",
@@ -55,6 +57,7 @@ window.SITE = {
       {
         slug: "airbnb-barcelona",
         thumb: "listing",
+        photo: { src: "https://images.unsplash.com/photo-1507619579562-f2e10da1ec86", alt: "Aerial view of Barcelona" },
         company: "Inside Airbnb, Barcelona",
         title: "Predicting Airbnb Prices in Barcelona",
         logo: "",
@@ -123,6 +126,7 @@ window.SITE = {
       {
         slug: "olympic-medals",
         thumb: "medal",
+        photo: { src: "https://images.unsplash.com/photo-1590764258299-0f91fa7f95e8", alt: "A winners’ podium in a marble stadium" },
         company: "Olympic Games, 1896–2022",
         title: "Olympic Silver Medals and National Income",
         logo: "",
@@ -218,6 +222,7 @@ window.SITE = {
     {
       slug: "elf-waldencast",
       thumb: "merger",
+      photo: { src: "https://images.unsplash.com/photo-1515688594390-b649af70d282", alt: "Makeup brushes on loose powder" },
       company: "e.l.f. Beauty / Waldencast",
       title: "e.l.f. Beauty / Waldencast Acquisition",
       logo: "",               // e.g. "elf-waldencast.svg" once supplied
@@ -326,6 +331,7 @@ window.SITE = {
     {
       slug: "gaming-corp",
       thumb: "venture",
+      photo: { src: "https://images.unsplash.com/photo-1542751371-adc38448a05e", alt: "Players at an esports event" },
       company: "Midnight Gaming Corporation",
       title: "Gaming Corp. Valuation Model",
       logo: "",
@@ -413,6 +419,7 @@ window.SITE = {
     {
       slug: "johnson-johnson",
       thumb: "health",
+      photo: { src: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae", alt: "Blister packs of tablets" },
       company: "Johnson & Johnson",
       title: "Johnson & Johnson: Equity and Credit",
       logo: "",

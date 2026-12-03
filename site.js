@@ -50,6 +50,7 @@
       '<footer class="site-footer"><div class="wrap footer-row">' +
       "<p>" + esc(S.person.name) + " · " + esc(S.person.title) + "</p>" +
       "<p>The projects on this site are academic or independent analyses and are not investment advice.</p>" +
+      (S.photoCredits ? '<p class="credits">' + esc(S.photoCredits) + "</p>" : "") +
       "</div></footer>"
     );
   }
@@ -236,8 +237,12 @@
     return '<svg class="thumb" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">' +
       '<rect class="t-bg" x="0" y="0" width="120" height="120" rx="6"/>' + THUMBS[key] + "</svg>";
   }
+  function unsplash(src, w, h) { return src + "?auto=format&fit=crop&w=" + w + (h ? "&h=" + h : "") + "&q=70"; }
   function thumbLink(p) {
-    var t = (S.showThumbs || PREVIEW) ? thumbSVG(p.thumb) : "";   // illustrations go live once approved
+    var t = p.photo
+      ? '<img class="thumb-photo" src="' + unsplash(p.photo.src, 264, 264) + '" srcset="' + unsplash(p.photo.src, 152, 152) + " 152w, " +
+        unsplash(p.photo.src, 264, 264) + " 264w, " + unsplash(p.photo.src, 400, 400) + ' 400w" sizes="(min-width: 640px) 132px, 76px" alt="" loading="lazy" width="132" height="132">'
+      : ((S.showThumbs || PREVIEW) ? thumbSVG(p.thumb) : "");
     return t ? '<a class="thumb-link" href="' + p.slug + '.html" tabindex="-1" aria-hidden="true">' + t + "</a>" : "";
   }
 
@@ -260,7 +265,11 @@
       : (PREVIEW ? '<span class="pending">CV (PDF, English) <span class="placeholder">pending your Word export</span></span>' : "");
 
     el("app").innerHTML =
-      '<section class="hero wrap" id="top"><p class="kicker">' + esc(P.title) + "</p>" +
+      '<section class="hero wrap' + (S.heroPhoto ? " has-photo" : "") + '" id="top">' +
+      (S.heroPhoto ? '<figure class="hero-photo"><img src="' + unsplash(S.heroPhoto.src, 1600) + '" srcset="' + unsplash(S.heroPhoto.src, 800) + " 800w, " +
+        unsplash(S.heroPhoto.src, 1600) + " 1600w, " + unsplash(S.heroPhoto.src, 2400) + ' 2400w" sizes="(min-width: 1100px) 68rem, 100vw" alt="' + esc(S.heroPhoto.alt) + '">' +
+        "<figcaption>" + esc(S.heroPhoto.caption) + "</figcaption></figure>" : "") +
+      '<p class="kicker">' + esc(P.title) + "</p>" +
       "<h1>" + esc(P.name) + "</h1>" +
       S.intro.map(function (t) { return '<p class="lede">' + esc(t) + "</p>"; }).join("") + "</section>" +
 
