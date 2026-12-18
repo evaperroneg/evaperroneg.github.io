@@ -220,6 +220,142 @@ window.SITE = {
   projects: [
     /* ------------------------------------------------------------------ */
     {
+      slug: "johnson-johnson",
+      logos: ["jnj"],
+      thumb: "health",
+      company: "Johnson & Johnson",
+      title: "Johnson & Johnson: Equity and Credit",
+      logo: "",
+      status: "Completed",
+      kind: "Academic equity research and credit analysis",
+      question: "What is Johnson & Johnson’s equity worth, and what do its leverage, cash flow and bond spreads say about its credit?",
+      summary: "An equity research report and valuation model with a credit review: a top-down five-year forecast, a DCF checked against peers, cash flow to equity, dividends, scenarios and a Monte Carlo simulation, plus leverage, maturities and J&J bond spreads over Treasuries.",
+      meta: [
+        ["Status", "Final, December 2026"],
+        ["Market data", "Close of 20 November 2026; balance sheet at 27 September 2026"],
+        ["Course", "Corporate Finance, Hult International Business School"],
+        ["My role", "Individual project: model, analysis and report"],
+        ["Units", "US$ millions unless stated"]
+      ],
+      conclusion: "Sell. At the 20 November 2026 close of $270.47, the DCF gives an intrinsic value of $183.38 per share and a 12-month target price of $191.77. Including dividends, the expected total return is −27.0%. Every other method also values the shares below the price.",
+      implication: "The credit is strong. In 2026, debt is 1.3 times operating EBITDA, operating profit covers interest 25.5 times and free cash flow equals 46.9% of debt, and J&J’s USD notes trade 22.9 to 45.5 basis points over Treasuries. The pressure points are $9,900 million of known talc and opioid payments and $5,600 million of commercial paper to refinance.",
+      context: "2026 sales are the midpoint of management’s full-year guidance, $101.2 billion, of which nine months are reported. From 2027, each segment is forecast top-down: company volume, Medicare price negotiation and patent losses, and the effect of GDP and inflation. The forecast keeps DePuy Synthes, the orthopaedics business that J&J plans to separate.",
+      chart: {
+        type: "bars",
+        title: "Value per share by method against the market price",
+        unit: "US$ per share",
+        period: "20 November 2026",
+        labels: ["Market price", "DCF", "FCFE", "Forward P/E", "Sum of the parts", "EV/EBITDA", "Dividend model"],
+        labelHead: "Method",
+        values: [270.47, 183.38, 187.2, 174.85, 174.28, 167.44, 162.43],
+        format: "num1",
+        source: "Source: project Excel workbook, Summary tab. Peer multiples are medians of seven large drug companies."
+      },
+      findings: [
+        {
+          head: "The price needs more growth than J&J’s plan shows.",
+          text: "With a 7.53% WACC and 2.0% growth after 2030, the DCF gives $183.38 per share, 32% below the price. The price implies 3.9% cash flow growth forever, and J&J trades at 19.7 times EBITDA against a median of 12.7 times for seven large drug companies."
+        },
+        {
+          head: "Every method lands below the price.",
+          text: "Free cash flow to equity gives $187.20, the dividend model $162.43, the median peer EV/EBITDA $167.44 and a sum of the parts $174.28. All three scenarios give Sell, and so do 89% of 1,000 Monte Carlo runs."
+        },
+        {
+          head: "Growth slows as Medicare sets prices.",
+          text: "After 7.4% in 2026, sales grow 5.5% to 5.9% a year to 2030: new medicines more than replace STELARA, while Medicare price negotiation takes about 2 points off medicine growth in 2027."
+        },
+        {
+          head: "Debt is low for the cash J&J generates.",
+          text: "Free cash flow equals 46.9% of debt in 2026, and with the scheduled repayments J&J holds more cash than debt by 2029. The long-term financial plan shows that growth needs no outside funds."
+        },
+        {
+          head: "Long bonds carry the rate risk.",
+          text: "A 100 basis-point rise in yields would lower the price of the 2054 note by 12.6%, against 3.5% for the 2030 note (modified duration 13.52 against 3.59)."
+        }
+      ],
+      credit: {
+        title: "Credit view",
+        text: [
+          "At 27 September 2026, J&J had $44,651 million of interest-bearing debt and $17,228 million of cash and marketable securities, so net debt was $27,423 million. Liquidity also includes a $12,500 million committed credit facility that expires in June 2027.",
+          "The near-term pressure points are $5,600 million of commercial paper and $3,252 million of other debt due within 12 months, together 0.51 times cash and securities, and $9,900 million of known talc and opioid payments. Interest cover, leverage and cash flow are all within the AAA range of the model’s score card, consistent with J&J’s AAA rating."
+        ],
+        table: {
+          caption: "Leverage, coverage and cash flow",
+          unit: "times, percent and US$ millions; 2026–2027 are forecasts",
+          head: ["Metric", "2023", "2024", "2025", "2026F", "2027F"],
+          rows: [
+            ["Gross debt / operating EBITDA", "1.0x", "1.3x", "1.5x", "1.3x", "1.2x"],
+            ["Net debt / operating EBITDA", "0.2x", "0.4x", "0.8x", "0.8x", "0.6x"],
+            ["Operating profit / interest", "27.5x", "27.6x", "26.0x", "25.5x", "25.6x"],
+            ["Free cash flow / debt", "62.2%", "54.2%", "41.1%", "46.9%", "53.5%"],
+            ["Free cash flow (US$ m)", "18,248", "19,842", "19,698", "20,936", "22,833"]
+          ],
+          source: "Source: project Excel workbook, Credit Analysis tab. Operating EBITDA is operating profit before other items plus depreciation and amortization: an analytical measure, not an agency-adjusted figure."
+        }
+      },
+      methods: [
+        "Five-year forecast, 2026–2030, of the income statement, balance sheet and cash flow, built from FY2021–2025 reported results and a top-down revenue build: economy, industry and company.",
+        "Free cash flow to the firm discounted at a WACC of 7.53%: a cost of equity of 7.73% from CAPM (10-year Treasury 4.92%, adjusted beta 0.47, 6% market risk premium) and a pre-tax cost of debt of 5.29%, the yield on J&J’s 2035 note, with 2.0% growth after 2030.",
+        "The $9.0 billion of talc and $0.9 billion of opioid payments disclosed in Q3 2026 are treated like debt; their timing is an analyst assumption.",
+        "Cross-checks: free cash flow to equity, a dividend discount model, median multiples of seven drug peers, a sum of the parts, Bear, Base and Bull scenarios, a sensitivity grid and a 1,000-run Monte Carlo simulation.",
+        "Financial planning: additional funds needed, sustainable and internal growth, and the choice between debt and equity financing.",
+        "Credit: leverage, coverage and free cash flow by year, liquidity and maturities from the Q3 2026 10-Q, and yield, spread, duration and convexity for four USD notes."
+      ],
+      tables: [
+        {
+          caption: "Value per share by method",
+          unit: "US$ per share; closing price $270.47 on 20 November 2026",
+          head: ["Method", "Value per share"],
+          rows: [
+            ["DCF, base case", "183.38"],
+            ["12-month target price", "191.77"],
+            ["DCF scenarios, Bear / Bull", "154.85 / 207.47"],
+            ["Free cash flow to equity", "187.20"],
+            ["Forward P/E, median of drug peers", "174.85"],
+            ["Sum of the parts (EV/sales)", "174.28"],
+            ["EV/EBITDA, median of drug peers", "167.44"],
+            ["Dividend discount model", "162.43"],
+            ["Monte Carlo, median of 1,000 runs", "183.22"]
+          ],
+          highlightRow: 0,
+          source: "Source: project Excel workbook, Summary, Valuation, Scenarios and Monte Carlo tabs."
+        },
+        {
+          caption: "J&J USD notes: yield, spread and duration",
+          unit: "prices per $100 face; quotes of 19–20 November 2026",
+          head: ["Note", "Clean price", "Yield", "Treasury", "Spread (bp)", "Mod. duration"],
+          rows: [
+            ["1.30% due 2030", "87.73", "4.90%", "4.67%", "22.9", "3.59"],
+            ["4.85% due 2032", "98.78", "5.11%", "4.87%", "24.4", "4.55"],
+            ["5.00% due 2035", "98.07", "5.29%", "4.98%", "30.7", "6.62"],
+            ["5.25% due 2054", "91.68", "5.86%", "5.41%", "45.5", "13.52"]
+          ],
+          source: "Source: project Excel workbook, Bond Spreads tab. Prices: Börse Stuttgart (2030) and BondTerminal (2032, 2035, 2054) indications; Treasury: Daily Treasury Par Yield Curve Rates."
+        }
+      ],
+      risks: [
+        "The terminal value is 81% of enterprise value, so the value depends on the WACC and long-term growth: across a WACC of 6.53% to 8.53% and growth of 1% to 3%, the DCF ranges from $135.12 to $286.14, and 1 of 25 combinations reaches the price.",
+        "The beta is an adjusted (Blume) estimate because J&J’s regression beta of 0.20 is imprecise (95% range −0.09 to 0.50). With the regression beta, the value would be $256.26 and the rating Hold.",
+        "Bond prices are dated public indications, not transaction-confirmed TRACE trades, and the notes are callable.",
+        "The timing of the remaining talc and opioid payments is an assumption, and the forecast keeps DePuy Synthes inside J&J."
+      ],
+      downloadsTitle: "Report and model",
+      downloads: [
+        {
+          label: "Report (PDF)",
+          file: "JNJ_Equity_Research_Report.pdf",
+          ready: true
+        },
+        {
+          label: "Excel model",
+          file: "JNJ_Valuation_Model.xlsx",
+          ready: true
+        }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    {
       slug: "elf-waldencast",
       logos: ["elf", "waldencast"],
       thumb: "merger",
@@ -412,114 +548,6 @@ window.SITE = {
       downloads: [
         { label: "Report (PDF)", file: "Midnight_Gaming_Venture_Report.pdf", ready: false },
         { label: "Excel model", file: "Midnight_Gaming_Venture_Model.xlsx", ready: true }
-      ]
-    },
-
-    /* ------------------------------------------------------------------ */
-    {
-      slug: "johnson-johnson",
-      logos: ["jnj"],
-      thumb: "health",
-      company: "Johnson & Johnson",
-      title: "Johnson & Johnson: Equity and Credit",
-      logo: "",
-      status: "Draft",
-      kind: "Academic equity and credit analysis",
-      question: "What is Johnson & Johnson’s equity worth, and what do its leverage, cash flow and bond spreads say about its credit?",
-      summary: "An equity valuation paired with a credit review: five-year forecasts, DCF and dividend models, peer multiples, debt maturities and J&J bond spreads over Treasuries.",
-      meta: [
-        ["Status", "Draft; final version expected January 2027"],
-        ["Market data", "Close of 20 November 2026; balance sheet at 27 September 2026"],
-        ["Course", "Corporate Finance, Hult International Business School"],
-        ["My role", "Individual project: model, analysis and report"],
-        ["Units", "US$ millions unless stated"]
-      ],
-      draftNote: "Draft. The figures come from the current version of the model and may change before the final version.",
-      conclusion: "Hold. At the 20 November 2026 close of $270.47, the DCF at market rates gives $263.65 per share, 2.5% below the price. Peer multiples and the dividend model point to lower values, so the shares look fully valued rather than cheap.",
-      implication: "The credit is strong. In 2026, gross debt is 1.3 times operating EBITDA and operating profit covers interest 22.4 times, and J&J’s USD notes trade 22.9 to 45.5 basis points over Treasuries. The pressure points are $9,900 million of known talc and opioid payments and $5,600 million of commercial paper to refinance.",
-      context: "The forecast still includes DePuy Synthes, the orthopaedics business, about one-tenth of 2025 sales, which J&J plans to separate. The 2026 sales estimate combines nine months of reported results with fourth-quarter sales implied by management’s full-year guidance.",
-      chart: {
-        type: "bars",
-        title: "J&J USD notes: spread over Treasuries",
-        unit: "basis points",
-        period: "quotes of 19–20 November 2026",
-        labels: ["2030 note", "2032 note", "2035 note", "2054 note"],
-        labelHead: "Note",
-        values: [22.9, 24.4, 30.7, 45.5],
-        format: "num1",
-        source: "Source: project Excel workbook, Bond Spreads tab. Prices are dated public indications; Treasury yields are official par yields interpolated to each maturity."
-      },
-      findings: [
-        { head: "The price already reflects the cash flows.", text: "At a market-rate WACC of 6.03% and 2.0% terminal growth, the DCF gives $263.65 per share, 2.5% below the $270.47 close. The close implies 2.11% perpetual growth, about 11 basis points above the assumption." },
-        { head: "Other methods point lower.", text: "The median peer P/E implies $191.63 per share, the median EV/EBITDA $170.31 and the dividend model $147.75." },
-        { head: "Debt is low for the cash J&J generates.", text: "In 2026, free cash flow equals 55.6% of debt, and with the modelled repayments J&J holds more cash than debt by 2029." },
-        { head: "Long bonds carry the rate risk.", text: "A 100 basis-point rise in yields would lower the price of the 2054 note by 12.6%, against 3.5% for the 2030 note (modified duration 13.52 against 3.59)." }
-      ],
-      credit: {
-        title: "Credit view",
-        text: [
-          "At 27 September 2026, J&J had $44,651 million of interest-bearing debt and $17,228 million of cash and marketable securities, so net debt was $27,423 million. Liquidity also includes a $12,500 million committed credit facility that expires in June 2027.",
-          "The near-term pressure points are $5,600 million of commercial paper and $3,252 million of other debt due within 12 months, together 0.51 times cash and securities, and $9,900 million of known talc and opioid payments. Later maturities run from 2028 to 2060, with no single year above 8% of total debt. No agency rating is inferred."
-        ],
-        table: {
-          caption: "Leverage, coverage and cash flow",
-          unit: "times, percent and US$ millions; 2026–2027 are forecasts",
-          head: ["Metric", "2023", "2024", "2025", "2026F", "2027F"],
-          rows: [
-            ["Gross debt / operating EBITDA", "1.0x", "1.3x", "1.5x", "1.3x", "1.2x"],
-            ["Net debt / operating EBITDA", "0.2x", "0.4x", "0.8x", "0.7x", "0.4x"],
-            ["Operating profit / interest", "27.5x", "27.6x", "26.0x", "22.4x", "17.3x"],
-            ["Free cash flow / debt", "62.2%", "54.2%", "41.1%", "55.6%", "56.0%"],
-            ["Free cash flow (US$ m)", "18,248", "19,842", "19,698", "24,827", "23,900"]
-          ],
-          source: "Source: project Excel workbook, Credit Analysis tab. Operating EBITDA is operating profit before other items plus depreciation and amortization: an analytical measure, not an agency-adjusted figure."
-        }
-      },
-      methods: [
-        "Five-year forecast, 2026–2030, of the income statement, balance sheet and cash flow, built from FY2021–2025 reported results.",
-        "Free cash flow to the firm discounted at a market-rate WACC of 6.03%, from Treasury yields and a J&J bond indication of 19–20 November 2026, with 2.0% terminal growth. A second DCF uses the model’s estimated WACC of 5.07%.",
-        "The $9.0 billion of talc and $0.9 billion of opioid payments disclosed in Q3 2026 are deducted from value; their timing is an analyst assumption.",
-        "Cross-checks: median peer EV/EBITDA and P/E, and a two-stage dividend discount model at a 6.13% cost of equity.",
-        "Credit: leverage, coverage and free cash flow by year, liquidity and maturities from the Q3 2026 10-Q, and yield, spread, duration and convexity for four USD notes."
-      ],
-      tables: [
-        {
-          caption: "Value per share by method",
-          unit: "US$ per share; closing price $270.47 on 20 November 2026",
-          head: ["Method", "Value per share"],
-          rows: [
-            ["DCF at market rates (WACC 6.03%), base case", "263.65"],
-            ["DCF at market rates, bear / bull cases", "221.97 / 297.52"],
-            ["DCF at the model’s estimated WACC (5.07%)", "346.75"],
-            ["Median peer P/E", "191.63"],
-            ["Median peer EV/EBITDA", "170.31"],
-            ["Dividend discount model", "147.75"]
-          ],
-          highlightRow: 0,
-          source: "Source: project Excel workbook, Valuation and Summary tabs. The 5.07% DCF uses the 27 September financial position."
-        },
-        {
-          caption: "J&J USD notes: yield, spread and duration",
-          unit: "prices per $100 face; quotes of 19–20 November 2026",
-          head: ["Note", "Clean price", "Yield", "Treasury", "Spread (bp)", "Mod. duration"],
-          rows: [
-            ["1.30% due 2030", "87.73", "4.90%", "4.67%", "22.9", "3.59"],
-            ["4.85% due 2032", "98.78", "5.11%", "4.87%", "24.4", "4.55"],
-            ["5.00% due 2035", "98.07", "5.29%", "4.98%", "30.7", "6.62"],
-            ["5.25% due 2054", "91.68", "5.86%", "5.41%", "45.5", "13.52"]
-          ],
-          source: "Source: project Excel workbook, Bond Spreads tab. Prices: Börse Stuttgart (2030) and BondTerminal (2032, 2035, 2054) indications; Treasury: Daily Treasury Par Yield Curve Rates."
-        }
-      ],
-      risks: [
-        "This is a draft: figures and wording may change before the final version.",
-        "Bond prices are dated public indications, not transaction-confirmed TRACE trades, and the notes are callable.",
-        "The terminal value is 88% of enterprise value, so the DCF is very sensitive to its inputs: at 2.0% growth, the model DCF ranges from $428.06 at a 4.5% discount rate to $171.48 at 8.0%.",
-        "The timing of the remaining talc and opioid payments is an assumption, and the forecast keeps DePuy Synthes inside J&J."
-      ],
-      downloadsTitle: "Model",
-      downloads: [
-        { label: "Excel model (draft)", file: "JNJ_Equity_Credit_Model_Draft.xlsx", ready: true }
       ]
     }
   ]

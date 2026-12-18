@@ -409,6 +409,280 @@ window.SITE = {
   },
   "projects": [
     {
+      "slug": "johnson-johnson",
+      "logos": [
+        "jnj"
+      ],
+      "thumb": "health",
+      "company": "Johnson & Johnson",
+      "title": "Johnson & Johnson: acciones y crédito",
+      "logo": "",
+      "status": "Completed",
+      "kind": "Análisis académico de acciones y crédito",
+      "question": "¿Cuánto valen las acciones de Johnson & Johnson y qué dicen su apalancamiento, su flujo de caja y los spreads de sus bonos sobre su crédito?",
+      "summary": "Un informe de análisis de acciones y un modelo de valoración con análisis de crédito: proyecciones a cinco años de arriba hacia abajo, un DCF contrastado con comparables, flujo de caja para el accionista, dividendos, escenarios y una simulación de Monte Carlo, además de apalancamiento, vencimientos y spreads de los bonos de J&J sobre los bonos del Tesoro.",
+      "meta": [
+        [
+          "Estado",
+          "Final, diciembre de 2026"
+        ],
+        [
+          "Datos de mercado",
+          "Cierre del 20 de noviembre de 2026; balance al 27 de septiembre de 2026"
+        ],
+        [
+          "Curso",
+          "Corporate Finance, Hult International Business School"
+        ],
+        [
+          "Mi rol",
+          "Proyecto individual: modelo, análisis e informe"
+        ],
+        [
+          "Unidades",
+          "Millones de US$ salvo indicación"
+        ]
+      ],
+      "conclusion": "Vender. Con el cierre de $270.47 del 20 de noviembre de 2026, el DCF da un valor intrínseco de $183.38 por acción y un precio objetivo a 12 meses de $191.77. Con los dividendos, el rendimiento total esperado es de −27.0%. Todos los demás métodos también valoran las acciones por debajo del precio.",
+      "implication": "El crédito es sólido. En 2026, la deuda es 1.3 veces el EBITDA operativo, el beneficio operativo cubre los intereses 25.5 veces y el flujo de caja libre equivale al 46.9% de la deuda, y los bonos en USD de J&J cotizan entre 22.9 y 45.5 puntos básicos sobre los bonos del Tesoro. Los puntos de presión son $9,900 millones de pagos conocidos por talco y opioides y $5,600 millones de papel comercial por refinanciar.",
+      "context": "Las ventas de 2026 son el punto medio de la guía anual de la dirección, $101.2 mil millones, de los que nueve meses ya están reportados. Desde 2027, cada segmento se proyecta de arriba hacia abajo: volumen de la empresa, negociación de precios de Medicare y pérdida de patentes, y el efecto del PIB y la inflación. La proyección mantiene DePuy Synthes, el negocio de ortopedia que J&J planea separar.",
+      "chart": {
+        "type": "bars",
+        "title": "Valor por acción según el método frente al precio de mercado",
+        "unit": "US$ por acción",
+        "period": "20 de noviembre de 2026",
+        "labels": [
+          "Precio de mercado",
+          "DCF",
+          "FCFE",
+          "P/E proyectado",
+          "Suma de las partes",
+          "EV/EBITDA",
+          "Modelo de dividendos"
+        ],
+        "labelHead": "Método",
+        "values": [
+          270.47,
+          183.38,
+          187.2,
+          174.85,
+          174.28,
+          167.44,
+          162.43
+        ],
+        "format": "num1",
+        "source": "Fuente: libro de Excel del proyecto, pestaña Summary. Los múltiplos son medianas de siete grandes farmacéuticas."
+      },
+      "findings": [
+        {
+          "head": "El precio exige más crecimiento del que muestra el plan de J&J.",
+          "text": "Con un WACC del 7.53% y un crecimiento del 2.0% después de 2030, el DCF da $183.38 por acción, un 32% por debajo del precio. El precio implica un crecimiento del flujo de caja del 3.9% para siempre, y J&J cotiza a 19.7 veces el EBITDA frente a una mediana de 12.7 veces de siete grandes farmacéuticas."
+        },
+        {
+          "head": "Todos los métodos quedan por debajo del precio.",
+          "text": "El flujo de caja para el accionista da $187.20, el modelo de dividendos $162.43, la mediana del EV/EBITDA de los comparables $167.44 y la suma de las partes $174.28. Los tres escenarios dan Vender, igual que el 89% de 1,000 simulaciones de Monte Carlo."
+        },
+        {
+          "head": "El crecimiento se modera mientras Medicare fija precios.",
+          "text": "Tras un 7.4% en 2026, las ventas crecen entre un 5.5% y un 5.9% al año hasta 2030: los nuevos medicamentos más que reemplazan a STELARA, mientras que la negociación de precios de Medicare resta unos 2 puntos al crecimiento de los medicamentos en 2027."
+        },
+        {
+          "head": "La deuda es baja para el efectivo que genera J&J.",
+          "text": "El flujo de caja libre equivale al 46.9% de la deuda en 2026 y, con las amortizaciones previstas, J&J tiene más caja que deuda en 2029. El plan financiero a largo plazo muestra que el crecimiento no necesita fondos externos."
+        },
+        {
+          "head": "Los bonos largos concentran el riesgo de tasas.",
+          "text": "Una subida de 100 puntos básicos en los rendimientos bajaría el precio del bono 2054 un 12.6%, frente a un 3.5% del bono 2030 (duración modificada de 13.52 frente a 3.59)."
+        }
+      ],
+      "credit": {
+        "title": "Visión de crédito",
+        "text": [
+          "Al 27 de septiembre de 2026, J&J tenía $44,651 millones de deuda con intereses y $17,228 millones de caja y valores negociables, así que su deuda neta era de $27,423 millones. La liquidez incluye además una línea de crédito comprometida de $12,500 millones que vence en junio de 2027.",
+          "Los puntos de presión a corto plazo son $5,600 millones de papel comercial y $3,252 millones de otra deuda con vencimiento a 12 meses, en conjunto 0.51 veces la caja y los valores, y $9,900 millones de pagos conocidos por talco y opioides. La cobertura de intereses, el apalancamiento y el flujo de caja están dentro del rango AAA de la tabla de puntuación del modelo, en línea con la calificación AAA de J&J."
+        ],
+        "table": {
+          "caption": "Apalancamiento, cobertura y flujo de caja",
+          "unit": "veces, porcentaje y millones de US$; 2026–2027 son proyecciones",
+          "head": [
+            "Métrica",
+            "2023",
+            "2024",
+            "2025",
+            "2026F",
+            "2027F"
+          ],
+          "rows": [
+            [
+              "Deuda bruta / EBITDA operativo",
+              "1.0x",
+              "1.3x",
+              "1.5x",
+              "1.3x",
+              "1.2x"
+            ],
+            [
+              "Deuda neta / EBITDA operativo",
+              "0.2x",
+              "0.4x",
+              "0.8x",
+              "0.8x",
+              "0.6x"
+            ],
+            [
+              "Beneficio operativo / intereses",
+              "27.5x",
+              "27.6x",
+              "26.0x",
+              "25.5x",
+              "25.6x"
+            ],
+            [
+              "Flujo de caja libre / deuda",
+              "62.2%",
+              "54.2%",
+              "41.1%",
+              "46.9%",
+              "53.5%"
+            ],
+            [
+              "Flujo de caja libre (millones de US$)",
+              "18,248",
+              "19,842",
+              "19,698",
+              "20,936",
+              "22,833"
+            ]
+          ],
+          "source": "Fuente: libro de Excel del proyecto, pestaña Credit Analysis. El EBITDA operativo es el beneficio operativo antes de otras partidas más depreciación y amortización: una medida analítica, no una cifra ajustada por agencias."
+        }
+      },
+      "methods": [
+        "Proyección a cinco años, 2026–2030, del estado de resultados, el balance y el flujo de caja, construida a partir de los resultados reportados de los ejercicios 2021–2025 y de una proyección de ventas de arriba hacia abajo: economía, industria y empresa.",
+        "Flujo de caja libre para la empresa descontado con un WACC del 7.53%: un costo del capital propio del 7.73% según el CAPM (bono del Tesoro a 10 años del 4.92%, beta ajustada de 0.47 y prima de riesgo de mercado del 6%) y un costo de la deuda antes de impuestos del 5.29%, el rendimiento del bono 2035 de J&J, con un crecimiento del 2.0% después de 2030.",
+        "Los $9.0 mil millones de pagos por talco y los $0.9 mil millones por opioides informados en el tercer trimestre de 2026 se tratan como deuda; su calendario es un supuesto de la analista.",
+        "Contrastes: flujo de caja para el accionista, un modelo de descuento de dividendos, medianas de múltiplos de siete farmacéuticas comparables, una suma de las partes, escenarios pesimista, base y optimista, una tabla de sensibilidad y una simulación de Monte Carlo de 1,000 escenarios.",
+        "Planificación financiera: fondos adicionales necesarios (AFN), crecimiento sostenible e interno, y la elección entre financiación con deuda o con acciones.",
+        "Crédito: apalancamiento, cobertura y flujo de caja libre por año, liquidez y vencimientos según el 10-Q del tercer trimestre de 2026, y rendimiento, spread, duración y convexidad de cuatro bonos en USD."
+      ],
+      "tables": [
+        {
+          "caption": "Valor por acción según el método",
+          "unit": "US$ por acción; precio de cierre de $270.47 el 20 de noviembre de 2026",
+          "head": [
+            "Método",
+            "Valor por acción"
+          ],
+          "rows": [
+            [
+              "DCF, escenario base",
+              "183.38"
+            ],
+            [
+              "Precio objetivo a 12 meses",
+              "191.77"
+            ],
+            [
+              "Escenarios del DCF, pesimista / optimista",
+              "154.85 / 207.47"
+            ],
+            [
+              "Flujo de caja para el accionista",
+              "187.20"
+            ],
+            [
+              "P/E proyectado, mediana de las farmacéuticas comparables",
+              "174.85"
+            ],
+            [
+              "Suma de las partes (EV/ventas)",
+              "174.28"
+            ],
+            [
+              "EV/EBITDA, mediana de las farmacéuticas comparables",
+              "167.44"
+            ],
+            [
+              "Modelo de descuento de dividendos",
+              "162.43"
+            ],
+            [
+              "Monte Carlo, mediana de 1,000 escenarios",
+              "183.22"
+            ]
+          ],
+          "highlightRow": 0,
+          "source": "Fuente: libro de Excel del proyecto, pestañas Summary, Valuation, Scenarios y Monte Carlo."
+        },
+        {
+          "caption": "Bonos en USD de J&J: rendimiento, spread y duración",
+          "unit": "precios por cada $100 de nominal; cotizaciones del 19–20 de noviembre de 2026",
+          "head": [
+            "Bono",
+            "Precio limpio",
+            "Rendimiento",
+            "Tesoro",
+            "Spread (pb)",
+            "Duración mod."
+          ],
+          "rows": [
+            [
+              "1.30% con vencimiento en 2030",
+              "87.73",
+              "4.90%",
+              "4.67%",
+              "22.9",
+              "3.59"
+            ],
+            [
+              "4.85% con vencimiento en 2032",
+              "98.78",
+              "5.11%",
+              "4.87%",
+              "24.4",
+              "4.55"
+            ],
+            [
+              "5.00% con vencimiento en 2035",
+              "98.07",
+              "5.29%",
+              "4.98%",
+              "30.7",
+              "6.62"
+            ],
+            [
+              "5.25% con vencimiento en 2054",
+              "91.68",
+              "5.86%",
+              "5.41%",
+              "45.5",
+              "13.52"
+            ]
+          ],
+          "source": "Fuente: libro de Excel del proyecto, pestaña Bond Spreads. Precios: indicaciones de Börse Stuttgart (2030) y BondTerminal (2032, 2035, 2054); Tesoro: Daily Treasury Par Yield Curve Rates."
+        }
+      ],
+      "risks": [
+        "El valor terminal es el 81% del valor de la empresa, así que el valor depende del WACC y del crecimiento a largo plazo: con un WACC de entre el 6.53% y el 8.53% y un crecimiento de entre el 1% y el 3%, el DCF va de $135.12 a $286.14, y solo 1 de 25 combinaciones alcanza el precio.",
+        "La beta es una estimación ajustada (Blume), porque la beta de regresión de J&J, de 0.20, es imprecisa (rango del 95% de −0.09 a 0.50). Con la beta de regresión, el valor sería de $256.26 y la recomendación, Mantener.",
+        "Los precios de los bonos son indicaciones públicas fechadas, no operaciones confirmadas en TRACE, y los bonos son rescatables anticipadamente.",
+        "El calendario de los pagos pendientes por talco y opioides es un supuesto, y la proyección mantiene DePuy Synthes dentro de J&J."
+      ],
+      "downloadsTitle": "Informe y modelo",
+      "downloads": [
+        {
+          "label": "Informe (PDF)",
+          "file": "JNJ_Equity_Research_Report.pdf",
+          "ready": true
+        },
+        {
+          "label": "Modelo de Excel",
+          "file": "JNJ_Valuation_Model.xlsx",
+          "ready": true
+        }
+      ]
+    },
+    {
       "slug": "elf-waldencast",
       "logos": [
         "elf",
@@ -842,253 +1116,6 @@ window.SITE = {
         {
           "label": "Modelo de Excel",
           "file": "Midnight_Gaming_Venture_Model.xlsx",
-          "ready": true
-        }
-      ]
-    },
-    {
-      "slug": "johnson-johnson",
-      "logos": [
-        "jnj"
-      ],
-      "thumb": "health",
-      "company": "Johnson & Johnson",
-      "title": "Johnson & Johnson: acciones y crédito",
-      "logo": "",
-      "status": "Draft",
-      "kind": "Análisis académico de acciones y crédito",
-      "question": "¿Cuánto valen las acciones de Johnson & Johnson y qué dicen su apalancamiento, su flujo de caja y los spreads de sus bonos sobre su crédito?",
-      "summary": "Una valoración de las acciones junto con un análisis de crédito: proyecciones a cinco años, modelos DCF y de dividendos, múltiplos de comparables, vencimientos de la deuda y spreads de los bonos de J&J sobre los bonos del Tesoro.",
-      "meta": [
-        [
-          "Estado",
-          "Borrador; versión final prevista para enero de 2027"
-        ],
-        [
-          "Datos de mercado",
-          "Cierre del 20 de noviembre de 2026; balance al 27 de septiembre de 2026"
-        ],
-        [
-          "Curso",
-          "Corporate Finance, Hult International Business School"
-        ],
-        [
-          "Mi rol",
-          "Proyecto individual: modelo, análisis e informe"
-        ],
-        [
-          "Unidades",
-          "Millones de US$ salvo indicación"
-        ]
-      ],
-      "draftNote": "Borrador. Las cifras vienen de la versión actual del modelo y pueden cambiar antes de la versión final.",
-      "conclusion": "Mantener. Con el cierre de $270.47 del 20 de noviembre de 2026, el DCF a tasas de mercado da $263.65 por acción, un 2.5% por debajo del precio. Los múltiplos de comparables y el modelo de dividendos apuntan a valores más bajos, así que las acciones parecen valoradas en su justo precio, no baratas.",
-      "implication": "El crédito es sólido. En 2026, la deuda bruta es 1.3 veces el EBITDA operativo y el beneficio operativo cubre los intereses 22.4 veces, y los bonos en USD de J&J cotizan entre 22.9 y 45.5 puntos básicos sobre los bonos del Tesoro. Los puntos de presión son $9,900 millones de pagos conocidos por talco y opioides y $5,600 millones de papel comercial por refinanciar.",
-      "context": "La proyección todavía incluye DePuy Synthes, el negocio de ortopedia, cerca de una décima parte de las ventas de 2025, que J&J planea separar. La estimación de ventas de 2026 combina nueve meses de resultados reportados con las ventas del cuarto trimestre implícitas en la guía anual de la dirección.",
-      "chart": {
-        "type": "bars",
-        "title": "Bonos en USD de J&J: spread sobre los bonos del Tesoro",
-        "unit": "puntos básicos",
-        "period": "cotizaciones del 19–20 de noviembre de 2026",
-        "labels": [
-          "Bono 2030",
-          "Bono 2032",
-          "Bono 2035",
-          "Bono 2054"
-        ],
-        "labelHead": "Bono",
-        "values": [
-          22.9,
-          24.4,
-          30.7,
-          45.5
-        ],
-        "format": "num1",
-        "source": "Fuente: libro de Excel del proyecto, pestaña Bond Spreads. Los precios son indicaciones públicas fechadas; los rendimientos del Tesoro son rendimientos par oficiales interpolados a cada vencimiento."
-      },
-      "findings": [
-        {
-          "head": "El precio ya refleja los flujos de caja.",
-          "text": "Con un WACC a tasas de mercado del 6.03% y un crecimiento terminal del 2.0%, el DCF da $263.65 por acción, un 2.5% por debajo del cierre de $270.47. El cierre implica un crecimiento perpetuo del 2.11%, unos 11 puntos básicos por encima del supuesto."
-        },
-        {
-          "head": "Los otros métodos apuntan más abajo.",
-          "text": "La mediana del P/E de los comparables implica $191.63 por acción, la mediana del EV/EBITDA $170.31 y el modelo de dividendos $147.75."
-        },
-        {
-          "head": "La deuda es baja para el efectivo que genera J&J.",
-          "text": "En 2026, el flujo de caja libre equivale al 55.6% de la deuda y, con las amortizaciones del modelo, J&J tiene más caja que deuda en 2029."
-        },
-        {
-          "head": "Los bonos largos concentran el riesgo de tasas.",
-          "text": "Una subida de 100 puntos básicos en los rendimientos bajaría el precio del bono 2054 un 12.6%, frente a un 3.5% del bono 2030 (duración modificada de 13.52 frente a 3.59)."
-        }
-      ],
-      "credit": {
-        "title": "Visión de crédito",
-        "text": [
-          "Al 27 de septiembre de 2026, J&J tenía $44,651 millones de deuda con intereses y $17,228 millones de caja y valores negociables, así que su deuda neta era de $27,423 millones. La liquidez incluye además una línea de crédito comprometida de $12,500 millones que vence en junio de 2027.",
-          "Los puntos de presión a corto plazo son $5,600 millones de papel comercial y $3,252 millones de otra deuda con vencimiento a 12 meses, en conjunto 0.51 veces la caja y los valores, y $9,900 millones de pagos conocidos por talco y opioides. Los vencimientos posteriores van de 2028 a 2060, sin ningún año por encima del 8% de la deuda total. No se infiere ninguna calificación de agencia."
-        ],
-        "table": {
-          "caption": "Apalancamiento, cobertura y flujo de caja",
-          "unit": "veces, porcentaje y millones de US$; 2026–2027 son proyecciones",
-          "head": [
-            "Métrica",
-            "2023",
-            "2024",
-            "2025",
-            "2026F",
-            "2027F"
-          ],
-          "rows": [
-            [
-              "Deuda bruta / EBITDA operativo",
-              "1.0x",
-              "1.3x",
-              "1.5x",
-              "1.3x",
-              "1.2x"
-            ],
-            [
-              "Deuda neta / EBITDA operativo",
-              "0.2x",
-              "0.4x",
-              "0.8x",
-              "0.7x",
-              "0.4x"
-            ],
-            [
-              "Beneficio operativo / intereses",
-              "27.5x",
-              "27.6x",
-              "26.0x",
-              "22.4x",
-              "17.3x"
-            ],
-            [
-              "Flujo de caja libre / deuda",
-              "62.2%",
-              "54.2%",
-              "41.1%",
-              "55.6%",
-              "56.0%"
-            ],
-            [
-              "Flujo de caja libre (millones de US$)",
-              "18,248",
-              "19,842",
-              "19,698",
-              "24,827",
-              "23,900"
-            ]
-          ],
-          "source": "Fuente: libro de Excel del proyecto, pestaña Credit Analysis. El EBITDA operativo es el beneficio operativo antes de otras partidas más depreciación y amortización: una medida analítica, no una cifra ajustada por agencias."
-        }
-      },
-      "methods": [
-        "Proyección a cinco años, 2026–2030, del estado de resultados, el balance y el flujo de caja, construida a partir de los resultados reportados de los ejercicios 2021–2025.",
-        "Flujo de caja libre para la empresa descontado con un WACC a tasas de mercado del 6.03%, a partir de los rendimientos del Tesoro y una indicación de un bono de J&J del 19–20 de noviembre de 2026, con un crecimiento terminal del 2.0%. Un segundo DCF usa el WACC estimado del modelo, del 5.07%.",
-        "Los $9.0 mil millones de pagos por talco y los $0.9 mil millones por opioides informados en el tercer trimestre (Q3) de 2026 se restan del valor; su calendario es un supuesto de la analista.",
-        "Contrastes: medianas de EV/EBITDA y P/E de los comparables, y un modelo de descuento de dividendos en dos etapas con un costo del capital del 6.13%.",
-        "Crédito: apalancamiento, cobertura y flujo de caja libre por año, liquidez y vencimientos según el 10-Q del Q3 de 2026, y rendimiento, spread, duración y convexidad de cuatro bonos en USD."
-      ],
-      "tables": [
-        {
-          "caption": "Valor por acción según el método",
-          "unit": "US$ por acción; precio de cierre de $270.47 el 20 de noviembre de 2026",
-          "head": [
-            "Método",
-            "Valor por acción"
-          ],
-          "rows": [
-            [
-              "DCF a tasas de mercado (WACC 6.03%), escenario base",
-              "263.65"
-            ],
-            [
-              "DCF a tasas de mercado, escenarios pesimista / optimista",
-              "221.97 / 297.52"
-            ],
-            [
-              "DCF con el WACC estimado del modelo (5.07%)",
-              "346.75"
-            ],
-            [
-              "Mediana del P/E de los comparables",
-              "191.63"
-            ],
-            [
-              "Mediana del EV/EBITDA de los comparables",
-              "170.31"
-            ],
-            [
-              "Modelo de descuento de dividendos",
-              "147.75"
-            ]
-          ],
-          "highlightRow": 0,
-          "source": "Fuente: libro de Excel del proyecto, pestañas Valuation y Summary. El DCF al 5.07% usa la posición financiera al 27 de septiembre."
-        },
-        {
-          "caption": "Bonos en USD de J&J: rendimiento, spread y duración",
-          "unit": "precios por cada $100 de nominal; cotizaciones del 19–20 de noviembre de 2026",
-          "head": [
-            "Bono",
-            "Precio limpio",
-            "Rendimiento",
-            "Tesoro",
-            "Spread (pb)",
-            "Duración mod."
-          ],
-          "rows": [
-            [
-              "1.30% con vencimiento en 2030",
-              "87.73",
-              "4.90%",
-              "4.67%",
-              "22.9",
-              "3.59"
-            ],
-            [
-              "4.85% con vencimiento en 2032",
-              "98.78",
-              "5.11%",
-              "4.87%",
-              "24.4",
-              "4.55"
-            ],
-            [
-              "5.00% con vencimiento en 2035",
-              "98.07",
-              "5.29%",
-              "4.98%",
-              "30.7",
-              "6.62"
-            ],
-            [
-              "5.25% con vencimiento en 2054",
-              "91.68",
-              "5.86%",
-              "5.41%",
-              "45.5",
-              "13.52"
-            ]
-          ],
-          "source": "Fuente: libro de Excel del proyecto, pestaña Bond Spreads. Precios: indicaciones de Börse Stuttgart (2030) y BondTerminal (2032, 2035, 2054); Tesoro: Daily Treasury Par Yield Curve Rates."
-        }
-      ],
-      "risks": [
-        "Es un borrador: las cifras y la redacción pueden cambiar antes de la versión final.",
-        "Los precios de los bonos son indicaciones públicas fechadas, no operaciones confirmadas en TRACE, y los bonos son rescatables anticipadamente.",
-        "El valor terminal es el 88% del valor de la empresa, así que el DCF es muy sensible a sus supuestos: con un crecimiento del 2.0%, el DCF del modelo va de $428.06 con una tasa de descuento del 4.5% a $171.48 con una del 8.0%.",
-        "El calendario de los pagos pendientes por talco y opioides es un supuesto, y la proyección mantiene DePuy Synthes dentro de J&J."
-      ],
-      "downloadsTitle": "Modelo",
-      "downloads": [
-        {
-          "label": "Modelo de Excel (borrador)",
-          "file": "JNJ_Equity_Credit_Model_Draft.xlsx",
           "ready": true
         }
       ]
